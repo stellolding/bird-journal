@@ -339,10 +339,8 @@ function render(){
 
 function card(x){
   const lastD=parseD(x.last);
-  const firstD=parseD(x.first);
-  const isNew=firstD&&(today()-firstD)/864e5<=7;
   return `<button class="plate" data-key="${esc(x.id)}" aria-label="${esc(x.b.name)}: ${x.recent.length} sightings in the last 3 months">
-    <div class="no"><span>Species ${x.no}</span>${isNew?'<span class="chip">New</span>':""}</div>
+    <div class="no"><span>Species ${x.no}</span></div>
     ${birdArt(x)}
     <h2>${esc(x.b.name)}</h2>
     <div class="sci">${esc(x.look.sci)||"&nbsp;"}</div>
