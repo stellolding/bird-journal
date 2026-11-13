@@ -1,0 +1,17 @@
+{
+  "birds": [
+    { "id": "double-crested-cormorant", "name": "Double-crested Cormorant", "plate": 1, "firstSeen": "2026-10-29", "painting": "paintings/double-crested-cormorant.jpg" },
+    { "id": "american-coot", "name": "American Coot", "plate": 2, "firstSeen": "2026-10-29", "painting": "paintings/american-coot.jpg" },
+    { "id": "great-blue-heron", "name": "Great Blue Heron", "plate": 3, "firstSeen": "2026-10-29", "painting": "paintings/great-blue-heron.jpg" },
+    { "id": "american-white-pelican", "name": "American White Pelican", "plate": 4, "firstSeen": "2026-11-03", "painting": "paintings/american-white-pelican.jpg" },
+    { "id": "western-bluebird", "name": "Western Bluebird", "plate": 5, "firstSeen": "2026-11-09", "painting": "paintings/western-bluebird.jpg" }
+  ],
+  "sightings": [
+    { "bird": "double-crested-cormorant", "date": "2026-10-29", "place": "Park" },
+    { "bird": "american-coot", "date": "2026-10-29", "place": "Park" },
+    { "bird": "great-blue-heron", "date": "2026-10-29", "place": "Park" },
+    { "bird": "american-white-pelican", "date": "2026-11-03", "place": "Park" },
+    { "bird": "american-white-pelican", "date": "2026-11-05", "place": "Park" },
+    { "bird": "western-bluebird", "date": "2026-11-09", "place": "Backyard" }
+  ]
+}

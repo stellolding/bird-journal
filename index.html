@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bird Journal</title>
+<meta name="description" content="A watercolor journal of the birds I have seen.">
+<meta name="theme-color" content="#eff0e9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bird Journal">
+<link rel="icon" href="paintings/western-bluebird.jpg">
+<link rel="apple-touch-icon" href="paintings/western-bluebird.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Antique+Soft&family=Kanchenjunga:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a naturalist's plate book. Header ledger on top, then a wrapping grid of watercolor plates; a plate opens into a detail sheet. Single light "paper" theme by choice. */
+:root{
+  --paper:#eff0e9;
+  --card:#fafaf6;
+  --ink:#22302c;
+  --muted:#6a7570;
+  --rule:#d9dcd1;
+  --accent:#3d6b5c;
+  --display:"Zen Antique Soft", "Iowan Old Style", Georgia, serif;
+  --body:"Kanchenjunga", "Helvetica Neue", Arial, sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background-color:var(--paper);
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .35  0 0 0 0 .3  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:15px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1120px;margin:0 auto;padding:40px 24px 64px}
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;border-bottom:1px solid var(--rule);padding-bottom:20px;margin-bottom:28px}
+h1{font-family:var(--display);font-weight:400;font-size:44px;line-height:1;margin:0;letter-spacing:.005em;text-wrap:balance}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.ledger{display:flex;gap:28px;flex-wrap:wrap}
+.ledger div{display:flex;flex-direction:column}
+.ledger b{font-family:var(--display);font-weight:400;font-size:30px;line-height:1;font-variant-numeric:tabular-nums}
+.ledger span{font-size:12px;color:var(--muted);letter-spacing:.04em}
+.latest{font-size:14px;color:var(--muted);margin:-12px 0 24px}
+.latest strong{color:var(--ink);font-weight:500}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+.plate{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:14px 16px 16px;position:relative;transition:transform .2s ease, box-shadow .2s ease}
+.plate:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px rgba(34,48,44,.35)}
+.plate:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.plate .no{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+.chip{font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:var(--accent);color:#fff}
+.chip.ghost{background:transparent;color:var(--muted);border:1px solid var(--rule)}
+.plate .paint{width:100%;height:auto;display:block;margin:2px 0 4px;aspect-ratio:4/3;object-fit:contain}
+.paint.photo{mix-blend-mode:multiply}
+.plate h2{font-family:var(--display);font-weight:400;font-size:23px;line-height:1.1;margin:0;text-wrap:balance}
+.sci{font-family:var(--body);font-style:normal;letter-spacing:.02em;font-size:13px;color:var(--muted);margin:2px 0 10px}
+.meta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted);border-top:1px solid var(--rule);padding-top:9px;margin-top:auto;font-variant-numeric:tabular-nums}
+.meta b{color:var(--ink);font-weight:700}
+
+.empty{display:grid;grid-template-columns:minmax(220px,280px) 1fr;gap:32px;align-items:center;max-width:760px}
+.empty h2{font-family:var(--display);font-weight:400;font-size:30px;margin:0 0 8px}
+.empty p{margin:0 0 10px;max-width:48ch;color:var(--muted)}
+.empty code{font-family:var(--body);background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:6px 10px;display:inline-block;color:var(--ink);font-size:14px;margin:4px 0}
+.status{color:var(--muted);font-size:14px;padding:24px 0}
+
+/* detail sheet */
+.overlay{position:fixed;inset:0;background:rgba(30,40,37,.38);display:none;padding:32px 16px;overflow-y:auto;z-index:10}
+.overlay.open{display:flex}
+.overlay .sheet{margin:auto}
+.overlay.open{display:flex}
+.sheet{background:var(--card);border:1px solid var(--rule);border-radius:6px;max-width:820px;width:100%;padding:28px;display:grid;grid-template-columns:300px 1fr;gap:28px;position:relative;box-shadow:0 30px 60px -30px rgba(20,30,28,.5)}
+.close{all:unset;cursor:pointer;position:absolute;top:12px;right:14px;font-size:13px;color:var(--muted);padding:6px 8px;border-radius:4px}
+.close:hover{color:var(--ink)}
+.close:focus-visible{outline:2px solid var(--accent)}
+.sheet .art .paint{width:100%;height:auto;display:block}
+.sheet h2{font-family:var(--display);font-weight:400;font-size:36px;line-height:1.05;margin:4px 0 0;text-wrap:balance}
+.sheet .sci{font-size:15px}
+.big{display:flex;align-items:baseline;gap:10px;margin:6px 0 18px}
+.big b{font-family:var(--display);font-weight:400;font-size:56px;line-height:.9;font-variant-numeric:tabular-nums}
+.big span{color:var(--muted);font-size:14px}
+.sect{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
+.heat{overflow-x:auto}
+.heat svg{display:block}
+.months{display:flex;flex-direction:column;gap:6px;font-size:13px;font-variant-numeric:tabular-nums}
+.mrow{display:grid;grid-template-columns:44px 1fr 24px;align-items:center;gap:10px}
+.bar{height:8px;background:var(--rule);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:4px}
+.places{display:flex;flex-wrap:wrap;gap:8px}
+.places span{border:1px solid var(--rule);border-radius:999px;padding:3px 10px;font-size:13px}
+.places b{font-weight:700;font-variant-numeric:tabular-nums}
+.log{list-style:none;margin:0;padding:0;font-size:14px}
+.log li{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:7px 0;border-bottom:1px solid var(--rule)}
+.log li:last-child{border-bottom:0}
+.log time{color:var(--muted);font-variant-numeric:tabular-nums}
+.log em{color:var(--muted);font-style:normal}
+.left{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.left .art{width:100%}
+.left .no{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+
+@media (max-width:720px){
+  .sheet{grid-template-columns:1fr;padding:22px}
+  .sheet .art{max-width:320px}
+  .empty{grid-template-columns:1fr}
+  h1{font-size:36px}
+}
+@media (prefers-reduced-motion:reduce){.plate{transition:none}.plate:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="kicker" id="season">Field notes</p>
+      <h1>Bird Journal</h1>
+    </div>
+    <div class="ledger" id="ledger"></div>
+  </header>
+  <p class="latest" id="latest" hidden></p>
+  <main id="main"><p class="status">Opening your journal…</p></main>
+</div>
+
+<div class="overlay" id="overlay" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dName" id="sheet"></div>
+</div>
+
+<script>
+/* ---------- species looks (watercolor palettes) ---------- */
+const LIB = {
+  "american-robin":{sci:"Turdus migratorius",head:"#3b3633",back:"#6d625a",wing:"#5b524b",belly:"#c8642f",tail:"#3f3a36",beak:"#e0b03a",accent:"#c8642f"},
+  "house-finch":{sci:"Haemorhous mexicanus",head:"#c43b3b",back:"#8a7360",wing:"#76624f",wingbar:"#dccfc0",belly:"#e9ddd0",throat:"#c94545",tail:"#6d5b4c",beak:"#a08f80",streaks:true,accent:"#c43b3b"},
+  "annas-hummingbird":{sci:"Calypte anna",head:"#b5306a",back:"#5f8a4e",wing:"#4a5747",belly:"#c9cfc0",throat:"#c2306e",tail:"#4f6b45",beak:"#222",beakLen:36,thin:true,size:.82,tailLen:28,headR:20,accent:"#b5306a"},
+  "california-scrub-jay":{sci:"Aphelocoma californica",head:"#3e6fb0",back:"#8d9095",wing:"#3f72b8",belly:"#e8e6e0",throat:"#f2f0ea",tail:"#3a6aad",beak:"#222",tailLen:62,accent:"#3e6fb0"},
+  "mourning-dove":{sci:"Zenaida macroura",head:"#bba691",back:"#a8957f",wing:"#9b8873",belly:"#d7c1aa",tail:"#9a8a78",beak:"#2b2b2b",beakLen:12,headR:18,spots:true,tailLen:58,accent:"#a8957f"},
+  "northern-mockingbird":{sci:"Mimus polyglottos",head:"#8f9396",back:"#85898c",wing:"#4f5356",wingbar:"#f2f2f0",belly:"#ecebe6",tail:"#3f4245",tailLen:66,beak:"#222",accent:"#6f7477"},
+  "dark-eyed-junco":{sci:"Junco hyemalis",head:"#2f3135",throat:"#2f3135",back:"#7a6352",wing:"#5b5650",belly:"#f1efe9",tail:"#3a3b3f",beak:"#e3b9b4",accent:"#4a4c52"},
+  "black-phoebe":{sci:"Sayornis nigricans",head:"#24262a",back:"#2e3034",wing:"#363a3e",belly:"#f3f2ee",throat:"#26282c",tail:"#2a2c30",beak:"#111",accent:"#3a3d42"},
+  "lesser-goldfinch":{sci:"Spinus psaltria",cap:"#1f2024",head:"#6f7a2b",back:"#4b5528",wing:"#26282b",wingbar:"#f2f2ee",belly:"#f0d23a",throat:"#efcf35",tail:"#26282b",beak:"#6b6b6b",size:.86,accent:"#d9b726"},
+  "american-goldfinch":{sci:"Spinus tristis",head:"#f2cf1a",cap:"#1d1d1f",back:"#f0cb20",wing:"#222327",wingbar:"#f2f2ee",belly:"#f4d63a",tail:"#222327",beak:"#e8a87a",size:.86,accent:"#e2bb12"},
+  "american-crow":{sci:"Corvus brachyrhynchos",head:"#1d1f24",back:"#23262c",wing:"#1f2228",belly:"#2a2d33",tail:"#1d1f24",beak:"#1a1a1a",beakLen:22,size:1.08,accent:"#2a2d33"},
+  "house-sparrow":{sci:"Passer domesticus",cap:"#8d8f91",head:"#8a5a3a",throat:"#262626",back:"#8a6a48",wing:"#7a5537",wingbar:"#eeeae0",belly:"#cfcac2",tail:"#6d5440",beak:"#3a3a3a",accent:"#8a5a3a"},
+  "bushtit":{sci:"Psaltriparus minimus",head:"#8f8574",back:"#9a9790",wing:"#8a877f",belly:"#d8d3c8",tail:"#8a877f",beak:"#333",beakLen:8,size:.74,tailLen:56,accent:"#8f8574"},
+  "yellow-rumped-warbler":{sci:"Setophaga coronata",head:"#6a7079",back:"#5f6670",wing:"#3a3e45",wingbar:"#f2f2ee",belly:"#e6e4de",throat:"#f1cf2e",tail:"#3a3e45",beak:"#222",size:.86,accent:"#e0bd22"},
+  "northern-cardinal":{sci:"Cardinalis cardinalis",head:"#c8282a",back:"#b82426",wing:"#a51f22",belly:"#cf3a33",tail:"#a51f22",mask:"#1c1c1c",beak:"#e2552c",crest:true,accent:"#c8282a"},
+  "blue-jay":{sci:"Cyanocitta cristata",head:"#4c7fc4",back:"#4c7fc4",wing:"#3c6fc0",wingbar:"#f4f4f4",belly:"#e9ecef",throat:"#f0f2f4",tail:"#3b6cc0",beak:"#222",crest:true,tailLen:58,accent:"#4c7fc4"},
+  "stellers-jay":{sci:"Cyanocitta stelleri",head:"#1f2533",back:"#2f4f86",wing:"#2f5ea8",belly:"#3a62a3",tail:"#2d5ba8",beak:"#111",crest:true,tailLen:58,accent:"#2f5ea8"},
+  "black-capped-chickadee":{sci:"Poecile atricapillus",cap:"#1c1d20",throat:"#1c1d20",head:"#f2f1ec",back:"#8d9091",wing:"#6f7376",belly:"#e8dfcf",tail:"#6b6f72",beak:"#222",size:.82,accent:"#6f7376"},
+  "chestnut-backed-chickadee":{sci:"Poecile rufescens",cap:"#3a2e28",throat:"#2c2420",head:"#f2f1ec",back:"#9a4b2a",wing:"#6f7376",belly:"#c9a48a",tail:"#6b6f72",beak:"#222",size:.8,accent:"#9a4b2a"},
+  "white-crowned-sparrow":{sci:"Zonotrichia leucophrys",head:"#a9acaf",cap:"#f2f2ee",mask:"#222",back:"#8a6b4b",wing:"#7a5a3d",wingbar:"#eeeae2",belly:"#c8cac9",tail:"#7a6450",beak:"#e0a23a",accent:"#8a6b4b"},
+  "song-sparrow":{sci:"Melospiza melodia",head:"#8a6a50",back:"#7d634c",wing:"#6e5440",belly:"#ece6dc",tail:"#6e5440",beak:"#6b5a4c",streaks:true,accent:"#7d634c"},
+  "western-bluebird":{sci:"Sialia mexicana",head:"#3b5fb5",throat:"#3b5fb5",back:"#b66a3e",wing:"#3e63b8",belly:"#c87442",tail:"#3b5fb5",beak:"#222",accent:"#3b5fb5"},
+  "eastern-bluebird":{sci:"Sialia sialis",head:"#3b5fb5",back:"#3e63b8",wing:"#3e63b8",belly:"#c87442",throat:"#c87442",tail:"#3b5fb5",beak:"#222",accent:"#3b5fb5"},
+  "spotted-towhee":{sci:"Pipilo maculatus",head:"#1e1f22",throat:"#1e1f22",back:"#232427",wing:"#26272a",wingbar:"#f2f0ea",belly:"#c26a35",tail:"#232427",beak:"#222",tailLen:56,accent:"#c26a35"},
+  "california-towhee":{sci:"Melozone crissalis",head:"#8b7562",back:"#8a7766",wing:"#7c6a5a",belly:"#a8917c",throat:"#c9935e",tail:"#7c6a5a",beak:"#6e6258",tailLen:56,accent:"#8a7766"},
+  "oak-titmouse":{sci:"Baeolophus inornatus",head:"#8f8a80",back:"#8f8a80",wing:"#837e74",belly:"#cfcac0",tail:"#837e74",beak:"#333",crest:true,size:.84,accent:"#8f8a80"},
+  "european-starling":{sci:"Sturnus vulgaris",head:"#2a2f3a",back:"#30353f",wing:"#3b3a36",belly:"#2c3340",tail:"#2a2e36",beak:"#e3c23a",beakLen:20,spots:true,tailLen:36,accent:"#3f5a5e"},
+  "rock-pigeon":{sci:"Columba livia",head:"#5b6170",back:"#9aa0ab",wing:"#8f95a1",wingbar:"#2f3138",belly:"#8f95a1",throat:"#5f7a6e",tail:"#6e737e",beak:"#333",beakLen:12,headR:18,size:1.08,accent:"#7d8390"},
+  "red-tailed-hawk":{sci:"Buteo jamaicensis",head:"#6b4a33",back:"#5e4430",wing:"#4f3a2a",belly:"#efe6d8",tail:"#b0532f",beak:"#e8c45a",beakLen:14,size:1.12,streaks:true,accent:"#b0532f"},
+  "great-blue-heron":{sci:"Ardea herodias",head:"#ecebe6",cap:"#22262d",neckColor:"#a3abbb",back:"#7c8aa0",wing:"#6c7a91",belly:"#8f9bb0",tail:"#6c7a91",beak:"#d9a73a",beakLen:40,headR:15,neck:40,legLen:34,habitat:"wade",tailLen:16,eyeColor:"#d9b23a",accent:"#6c7a91"},
+  "double-crested-cormorant":{sci:"Nannopterum auritum",head:"#1e2126",back:"#2e2d28",wing:"#3a372f",belly:"#22252a",tail:"#1c1e22",beak:"#4a4640",throat:"#e8902a",beakLen:26,headR:18,neck:20,habitat:"swim",tailLen:30,eyeColor:"#3fa38a",accent:"#c9782a"},
+  "american-coot":{sci:"Fulica americana",head:"#1c1d21",back:"#40434a",wing:"#3a3d44",belly:"#474a51",tail:"#2f3237",beak:"#f1efe6",beakLen:13,headR:20,habitat:"swim",tailLen:16,eyeColor:"#b3242a",accent:"#4a4e57"},
+  "american-white-pelican":{sci:"Pelecanus erythrorhynchos",head:"#f7f6f1",back:"#f3f2ed",wing:"#efeee8",wingtip:"#26272b",belly:"#f1f0eb",tail:"#ecebe6",beak:"#f0a23a",pouch:"#f4b04e",beakLen:44,headR:18,neck:14,habitat:"swim",size:1.04,tailLen:22,accent:"#e8962e"},
+  "mallard":{sci:"Anas platyrhynchos",head:"#1f6b48",back:"#8d8475",wing:"#7d766a",wingbar:"#3c4fa8",belly:"#b8b0a6",throat:"#f2f2ee",tail:"#2b2b2b",beak:"#e6c23a",beakLen:22,accent:"#1f6b48"}
+};
+const DEFAULT = {head:"#7d6b5a",back:"#8a7663",wing:"#6f5d4d",belly:"#e6ddd0",tail:"#6a5949",beak:"#3a3530",beakLen:16,thin:false,tailLen:46,size:1,headR:24};
+
+function slugify(s){return String(s||"").toLowerCase().replace(/['’]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
+function hashStr(s){let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function hsl(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));const x=v=>Math.round(v*255).toString(16).padStart(2,"0");return "#"+x(f(0))+x(f(8))+x(f(4))}
+function fallbackLook(name){const h=hashStr(name)%360;return{head:hsl(h,28,42),back:hsl(h,20,48),wing:hsl(h,22,38),belly:hsl((h+30)%360,30,84),tail:hsl(h,20,36),accent:hsl(h,32,44)}}
+function lookFor(bird){const key=bird.key||slugify(bird.name);const base=LIB[key]||fallbackLook(bird.name);const o=Object.assign({},DEFAULT,base,(bird.look&&typeof bird.look==="object")?bird.look:{});o.sci=bird.sci||o.sci||"";o.accent=o.accent||o.head;return o}
+function isHex(c){return typeof c==="string"&&/^#[0-9a-f]{3,8}$/i.test(c)}
+function shade(hex,amt){if(!isHex(hex))return "#555";let h=hex.slice(1);if(h.length===3)h=h.split("").map(c=>c+c).join("");const n=parseInt(h.slice(0,6),16);let r=n>>16,g=(n>>8)&255,b=n&255;const t=amt<0?0:255,p=Math.abs(amt);r=Math.round((t-r)*p+r);g=Math.round((t-g)*p+g);b=Math.round((t-b)*p+b);return "#"+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1)}
+function num(v,d,min,max){v=Number(v);if(!isFinite(v))return d;return Math.min(max,Math.max(min,v))}
+
+/* ---------- watercolor painter (canvas, layered translucent washes) ---------- */
+const ART_CACHE=new Map();
+function rngFrom(seed){let a=(seed>>>0)||1;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function gauss(r){let u=0,v=0;while(!u)u=r();while(!v)v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function smooth(ctrl,seg=2){const n=ctrl.length,out=[];for(let i=0;i<n;i++){const p0=ctrl[(i-1+n)%n],p1=ctrl[i],p2=ctrl[(i+1)%n],p3=ctrl[(i+2)%n];for(let k=0;k<seg;k++){const t=k/seg,t2=t*t,t3=t2*t;out.push({x:.5*((2*p1[0])+(-p0[0]+p2[0])*t+(2*p0[0]-5*p1[0]+4*p2[0]-p3[0])*t2+(-p0[0]+3*p1[0]-3*p2[0]+p3[0])*t3),y:.5*((2*p1[1])+(-p0[1]+p2[1])*t+(2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*t2+(-p0[1]+3*p1[1]-3*p2[1]+p3[1])*t3)})}}return out}
+function deform(pts,depth,r,amt){for(let d=0;d<depth;d++){const out=[];for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length];out.push(a);const len=Math.hypot(b.x-a.x,b.y-a.y),v=(a.v+b.v)/2;out.push({x:(a.x+b.x)/2+gauss(r)*len*amt*v,y:(a.y+b.y)/2+gauss(r)*len*amt*v,v:v*(.8+r()*.4)})}pts=out}return pts}
+function polyPath(ctx,pts){ctx.beginPath();pts.forEach((p,j)=>j?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath()}
+function wash(ctx,ctrl,color,r,o={}){
+  const layers=o.layers||18,alpha=o.alpha||.065,amt=o.amt??.3;
+  const base=deform(smooth(ctrl).map(p=>({x:p.x,y:p.y,v:.5+r()*.9})),2,r,amt*.5);
+  ctx.fillStyle=color;
+  for(let i=0;i<layers;i++){ctx.globalAlpha=alpha*(.7+r()*.6);polyPath(ctx,deform(base,3,r,amt));ctx.fill()}
+  if(o.edge!==false){ctx.globalAlpha=.16;ctx.strokeStyle=shade(color,-.3);ctx.lineWidth=1;polyPath(ctx,deform(base,1,r,amt*.4));ctx.stroke()}
+  ctx.globalAlpha=1;
+}
+function brush(ctx,ctrl,color,r,w=3,alpha=.35){
+  const pts=ctrl.map(p=>({x:p[0],y:p[1]}));
+  const dx=pts[pts.length-1].x-pts[0].x,dy=pts[pts.length-1].y-pts[0].y,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L;
+  ctx.strokeStyle=color;ctx.lineCap="round";
+  for(let k=0;k<7;k++){const off=gauss(r)*w*.35;ctx.globalAlpha=alpha*(.35+r()*.65);ctx.lineWidth=w*(.15+r()*.3);ctx.setLineDash([6+r()*26,1+r()*5]);ctx.beginPath();
+    pts.forEach((p,i)=>{const t=i/(pts.length-1),taper=Math.sin(Math.PI*Math.min(.98,Math.max(.02,t)));const x=p.x+nx*off*taper+gauss(r)*.6,y=p.y+ny*off*taper+gauss(r)*.6;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke()}
+  ctx.setLineDash([]);ctx.globalAlpha=1;
+}
+function ellipsePts(cx,cy,rx,ry,n=12,a0=0,a1=Math.PI*2){const o=[];for(let i=0;i<n;i++){const a=a0+(a1-a0)*i/n;o.push([cx+Math.cos(a)*rx,cy+Math.sin(a)*ry])}return o}
+let GRAIN=null;
+function grain(){if(GRAIN)return GRAIN;const c=document.createElement("canvas");c.width=c.height=160;const x=c.getContext("2d"),d=x.createImageData(160,160),r=rngFrom(7);for(let i=0;i<d.data.length;i+=4){const v=r();d.data[i]=d.data[i+1]=d.data[i+2]=60;d.data[i+3]=v>.55?Math.floor((v-.55)*90):0}x.putImageData(d,0,0);GRAIN=c;return c}
+
+function paintBird(raw,seedStr){
+  const key=seedStr+"|"+JSON.stringify(raw);
+  if(ART_CACHE.has(key))return ART_CACHE.get(key);
+  const p={};for(const k of ["head","cap","back","wing","wingbar","wingtip","belly","throat","mask","tail","beak","pouch","neckColor","eyeColor","accent"])p[k]=isHex(raw[k])?raw[k]:null;
+  p.head=p.head||DEFAULT.head;p.back=p.back||DEFAULT.back;p.wing=p.wing||DEFAULT.wing;p.belly=p.belly||DEFAULT.belly;p.tail=p.tail||DEFAULT.tail;p.beak=p.beak||DEFAULT.beak;
+  const s=num(raw.size,1,.6,1.25),f=num(raw.tailLen,46,10,80)/46,bl=num(raw.beakLen,16,6,48)*1.6,R=num(raw.headR,24,12,30)*1.45,thin=!!raw.thin;
+  const neck=num(raw.neck,0,0,44)*1.3,legLen=num(raw.legLen,19,8,40),hab=raw.habitat==="swim"||raw.habitat==="wade"?raw.habitat:"perch";
+  const r=rngFrom(hashStr(seedStr));
+  const W=400,H=300,c=document.createElement("canvas");c.width=680;c.height=520;const ctx=c.getContext("2d");ctx.scale(2,2);ctx.translate(-36,-26);
+
+  // ground: soft grey shadow (perch), or water (wade)
+  if(hab==="perch")wash(ctx,ellipsePts(214,250,128,17,10),"#a9b1b6",r,{layers:14,alpha:.05,amt:.45,edge:false});
+  if(hab==="wade"){wash(ctx,ellipsePts(214,272,150,16,10),"#8eb0c0",r,{layers:14,alpha:.05,amt:.45,edge:false})}
+
+  ctx.save();ctx.translate(214,180);ctx.scale(s,s);ctx.translate(-214,-180);
+  const Hx=268+neck*.35,Hy=118-neck;
+  const ex=Hx+R*.45,ey=Hy-R*.18,bx=Hx+R*.9,by=Hy+R*.12;
+  // legs behind
+  if(hab!=="swim"){const ll=hab==="wade"?legLen*2.6:20;brush(ctx,[[214,222],[211,222+ll*.5],[209,222+ll]],"#4e4a45",r,3.2,.7);brush(ctx,[[236,220],[237,220+ll*.5],[238,220+ll]],"#4e4a45",r,3.2,.7)}
+  // tail
+  const Tx=150-62*f,Ty=220+42*f;
+  wash(ctx,[[152,198],[180,214],[Tx+16,Ty+10],[Tx,Ty+6],[Tx-6,Ty-2],[136,212]],p.tail,r,{amt:.18});
+  // body
+  wash(ctx,[[140,182],[150,150],[175,128],[210,114],[245,112],[270,128],[288,150],[288,178],[275,205],[248,226],[208,234],[172,224],[150,206]],p.back,r,{layers:20});
+  // belly + breast
+  wash(ctx,[[286,150],[292,176],[280,204],[252,226],[212,234],[186,226],[210,214],[240,200],[262,180],[274,160]],p.belly,r,{layers:20,amt:.34});
+  wash(ctx,[[258,138],[286,142],[292,168],[272,178],[254,162]],p.belly,r,{layers:12,amt:.34});
+  // wing
+  wash(ctx,[[176,132],[212,126],[238,138],[246,160],[236,184],[212,204],[182,218],[150,230],[126,240],[138,214],[150,186],[160,154]],p.wing,r,{layers:20,amt:.22});
+  if(p.wingtip)wash(ctx,[[160,212],[192,212],[164,234],[126,246],[112,250],[132,230]],p.wingtip,r,{layers:14,amt:.2});
+  else wash(ctx,[[160,212],[192,212],[164,234],[126,246],[112,250],[132,230]],shade(p.wing,-.25),r,{layers:8,alpha:.06,amt:.2,edge:false});
+  // feather work: dry-brush strokes
+  const fw=shade(p.wing,-.4);
+  brush(ctx,[[170,168],[202,162],[232,170]],fw,r,4,.4);brush(ctx,[[160,192],[192,188],[224,190]],fw,r,4,.4);brush(ctx,[[148,214],[182,208],[214,204]],fw,r,4,.45);brush(ctx,[[136,232],[166,222],[196,214]],fw,r,3,.4);
+  if(p.wingbar){brush(ctx,[[196,150],[224,144],[252,154]],p.wingbar,r,7,.85);brush(ctx,[[190,176],[220,172],[248,178]],p.wingbar,r,5,.6)}
+  if(raw.spots){const sc=shade(p.wing,-.55);[[200,160],[222,152],[214,178],[236,170],[190,186]].forEach(([x,y])=>wash(ctx,ellipsePts(x+gauss(r)*3,y+gauss(r)*3,5,3.6,8),sc,r,{layers:6,alpha:.14,amt:.25,edge:false}))}
+  // neck
+  if(neck>0){const nc=p.neckColor||p.head;wash(ctx,[[246,118],[284,128],[Hx+R*.55,Hy+R*.55],[Hx+R*.2,Hy+R*.2],[Hx-R*.5,Hy+R*.3],[Hx-R*.75,Hy+R*.9]],nc,r,{layers:16,amt:.2})}
+  // head, cap, mask, throat
+  if(raw.crest)wash(ctx,[[Hx-R*.75,Hy-R*.35],[Hx-R*.85,Hy-R*1.55],[Hx-R*.35,Hy-R*1.05],[Hx+R*.15,Hy-R*.8]],p.cap||p.head,r,{amt:.2});
+  wash(ctx,ellipsePts(Hx,Hy,R*1.04,R*.96,12),p.head,r,{layers:20,amt:.24});
+  if(p.cap){const arc=ellipsePts(Hx,Hy,R*1.04,R*.98,7,Math.PI*1.1,Math.PI*1.95);wash(ctx,[...arc,[Hx+R*.85,Hy-R*.38],[Hx,Hy-R*.32],[Hx-R*.85,Hy-R*.22]],p.cap,r,{layers:16,amt:.18})}
+  if(p.mask)wash(ctx,[[Hx+R*.05,ey-R*.25],[bx+4,by-R*.3],[bx+4,by+R*.25],[Hx+R*.1,ey+R*.32]],p.mask,r,{layers:14,amt:.15});
+  if(p.throat)wash(ctx,ellipsePts(Hx+R*.4,Hy+R*.7,R*.5,R*.42,10),p.throat,r,{layers:14,amt:.25});
+  // back highlights + belly paper-white
+  wash(ctx,ellipsePts(206,138,16,5,8),"#ffffff",r,{layers:6,alpha:.045,amt:.4,edge:false});
+  wash(ctx,ellipsePts(Hx-R*.15,Hy-R*.5,R*.4,R*.14,8),"#ffffff",r,{layers:5,alpha:.04,amt:.4,edge:false});
+  wash(ctx,ellipsePts(222,226,30,8,8),"#ffffff",r,{layers:10,alpha:.1,amt:.4,edge:false});
+  if(raw.streaks){const sc=shade(p.belly,-.45);for(let i=0;i<10;i++){const x=226+r()*56,y=168+r()*48;brush(ctx,[[x,y],[x-2,y+5],[x-4,y+10]],sc,r,4,.45)}}
+  // pouch + beak
+  if(p.pouch)wash(ctx,[[bx-4,by+3],[bx+bl*.3,by+R*.75],[bx+bl*.75,by+R*.5],[bx+bl,by+3]],p.pouch,r,{layers:14,amt:.15});
+  const bw=thin?2.4:Math.max(4,R*.2);
+  wash(ctx,[[bx-6,by-bw],[bx+bl*.55,by-bw*.35],[bx+bl,by+1],[bx+bl*.55,by+bw*.45],[bx-6,by+bw]],p.beak,r,{layers:12,alpha:.13,amt:.05});
+  ctx.globalAlpha=.55;ctx.strokeStyle=shade(p.beak,-.45);ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(bx-2,by+.5);ctx.lineTo(bx+bl*.95,by+1);ctx.stroke();ctx.globalAlpha=1;
+  // eye
+  if(p.eyeColor){ctx.fillStyle=p.eyeColor;ctx.beginPath();ctx.arc(ex,ey,6.4,0,7);ctx.fill()}
+  ctx.fillStyle="#141618";ctx.beginPath();ctx.arc(ex,ey,p.eyeColor?3.4:4.8,0,7);ctx.fill();
+  ctx.fillStyle="rgba(255,255,255,.85)";ctx.beginPath();ctx.arc(ex+1.4,ey-1.5,1.4,0,7);ctx.fill();
+  ctx.restore();
+
+  // water over the lower body (swimming)
+  if(hab==="swim"){wash(ctx,[[34,206],[200,198],[372,204],[378,236],[214,244],[28,238]],"#8eb0c0",r,{layers:14,alpha:.055,amt:.25,edge:false});
+    for(let i=0;i<5;i++){const y=212+i*7+gauss(r)*2,x0=40+r()*90,x1=280+r()*80;brush(ctx,[[x0,y],[(x0+x1)/2,y+gauss(r)*2],[x1,y]],"#6f95a8",r,3,.35)}}
+  if(hab==="wade")for(let i=0;i<4;i++){const y=266+i*7,x0=60+r()*60,x1=300+r()*60;brush(ctx,[[x0,y],[(x0+x1)/2,y+gauss(r)*2],[x1,y]],"#6f95a8",r,3,.35)}
+  // splatter
+  const sp=[p.wing,p.belly,p.head,"#9aa4a9"];
+  for(let i=0;i<14;i++){const a=r()*Math.PI*2,d=110+r()*80;const x=214+Math.cos(a)*d*1.1,y=165+Math.sin(a)*d*.62;if(x<44||x>370||y<32||y>282)continue;ctx.globalAlpha=.25+r()*.4;ctx.fillStyle=sp[i%sp.length];ctx.beginPath();ctx.arc(x,y,.8+r()*r()*4,0,7);ctx.fill()}
+  // paper grain, only on paint
+  ctx.globalAlpha=1;ctx.globalCompositeOperation="source-atop";ctx.fillStyle=ctx.createPattern(grain(),"repeat");ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation="source-over";
+  const url=c.toDataURL("image/png");ART_CACHE.set(key,url);return url;
+}
+function birdSVG(raw,seedStr){return `<img class="paint" src="${paintBird(raw,seedStr.replace(/-big$/,""))}" alt="" width="340" height="260">`}
+function paintingPath(b){const v=String(b&&b.painting||"");return /^paintings\/[a-z0-9-]+\.(jpg|png|webp)$/.test(v)?v:null}
+function birdArt(x){const src=paintingPath(x.b);if(!src)return birdSVG(x.look,x.id);return `<img class="paint photo" src="${src}" alt="Watercolor painting of a ${esc(x.b.name)}" width="400" height="300" loading="lazy" data-fallback="${esc(x.id)}">`}
+document.addEventListener("error",e=>{const im=e.target;if(im&&im.tagName==="IMG"&&im.dataset&&im.dataset.fallback){const x=model().find(m=>m.id===im.dataset.fallback);if(x){im.removeAttribute("data-fallback");im.classList.remove("photo");im.src=paintBird(x.look,x.id)}}},true);
+
+/* ---------- dates ---------- */
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const parseD=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(s||""));return m?new Date(+m[1],+m[2]-1,+m[3]):null};
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fmt=d=>MON[d.getMonth()]+" "+d.getDate();
+const fmtY=d=>MON[d.getMonth()]+" "+d.getDate()+", "+d.getFullYear();
+function today(){const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
+function windowStart(){const t=today();const s=new Date(t);s.setMonth(s.getMonth()-3);return s}
+function rel(d){const days=Math.round((today()-d)/864e5);if(days<=0)return "today";if(days===1)return "yesterday";if(days<7)return days+" days ago";return fmt(d)}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function placeLabel(p){const s=String(p||"").trim();if(!s)return "Other";const k=s.toLowerCase();if(k==="backyard"||k==="yard"||k==="my backyard")return "Backyard";if(k==="park"||k==="the park")return "Park";return s}
+
+/* ---------- state + render ---------- */
+let birds=new Map(), sightings=[], gotBirds=false, gotSightings=false, openKey=null;
+
+function model(){
+  const start=ymd(windowStart());
+  const list=[];
+  for(const [id,b] of birds){
+    const key=b.key||id;
+    const ss=sightings.filter(s=>s.bird===key||s.bird===id).sort((a,b)=>a.date<b.date?1:-1);
+    const recent=ss.filter(s=>s.date>=start);
+    const first=b.firstSeen||(ss.length?ss[ss.length-1].date:null);
+    list.push({id,key,b,look:lookFor({...b,key}),ss,recent,last:ss[0]?ss[0].date:null,first});
+  }
+  // plate numbers: order discovered
+  const byFirst=[...list].sort((a,b)=>{const pa=num(a.b.plate,1e9,0,1e9),pb=num(b.b.plate,1e9,0,1e9);if(pa!==pb)return pa-pb;return String(a.first||"9")<String(b.first||"9")?-1:1});
+  byFirst.forEach((x,i)=>x.no=Number.isFinite(Number(x.b.plate))?Number(x.b.plate):i+1);
+  list.sort((a,b)=>String(b.last||"")>String(a.last||"")?1:String(b.last||"")<String(a.last||"")?-1:a.no-b.no);
+  return list;
+}
+
+function render(){
+  const main=document.getElementById("main");
+  const t=today(),start=windowStart();
+  document.getElementById("season").textContent=fmt(start)+" – "+fmt(t)+", "+t.getFullYear();
+  const list=model();
+  const start90=ymd(start);
+  const recentAll=sightings.filter(s=>s.date>=start90&&list.some(x=>x.key===s.bird||x.id===s.bird));
+  document.getElementById("ledger").innerHTML=`
+    <div><b>${list.length}</b><span>species</span></div>
+    <div><b>${recentAll.length}</b><span>sightings, last 3 months</span></div>
+    <div><b>${list.filter(x=>x.recent.length).length}</b><span>seen this season</span></div>`;
+  const latestEl=document.getElementById("latest");
+  if(list.length&&list[0].last){
+    const s=list[0].ss[0];
+    latestEl.hidden=false;
+    latestEl.innerHTML=`Latest: <strong>${esc(list[0].b.name)}</strong>, ${esc(rel(parseD(s.date)))} · ${esc(placeLabel(s.place))}`;
+  } else latestEl.hidden=true;
+
+  if(!list.length){main.innerHTML=emptyState();return}
+  main.innerHTML=`<div class="grid">${list.map(card).join("")}</div>`;
+  main.querySelectorAll(".plate[data-key]").forEach(el=>el.addEventListener("click",()=>openSheet(el.dataset.key)));
+  if(openKey)openSheet(openKey,true);
+}
+
+function card(x){
+  const lastD=parseD(x.last);
+  const firstD=parseD(x.first);
+  const isNew=firstD&&(today()-firstD)/864e5<=7;
+  return `<button class="plate" data-key="${esc(x.id)}" aria-label="${esc(x.b.name)}: ${x.recent.length} sightings in the last 3 months">
+    <div class="no"><span>Species ${x.no}</span>${isNew?'<span class="chip">New</span>':""}</div>
+    ${birdArt(x)}
+    <h2>${esc(x.b.name)}</h2>
+    <div class="sci">${esc(x.look.sci)||"&nbsp;"}</div>
+    <div class="meta"><span><b>${x.recent.length}×</b> in 3 mo</span><span>${lastD?"last seen "+esc(rel(lastD)):"not yet logged"}</span></div>
+  </button>`;
+}
+
+function emptyState(){
+  const ex=LIB["western-bluebird"];
+  return `<div class="empty">
+    <div class="plate" style="cursor:default">
+      <div class="no"><span>Species 1</span><span class="chip ghost">Example</span></div>
+      ${birdSVG(ex,"example")}
+      <h2>Western Bluebird</h2><div class="sci">Sialia mexicana</div>
+      <div class="meta"><span><b>0×</b> in 3 mo</span><span>example plate</span></div>
+    </div>
+    <div>
+      <h2>No birds yet</h2>
+      <p>Add a bird to <b>data/journal.json</b> and a new plate appears here. Each plate keeps a three-month record of every sighting.</p>
+      <code>Saw a house finch in the backyard today</code><br>
+      <code>Two scrub-jays at the park this morning</code>
+    </div>
+  </div>`;
+}
+
+function heatmap(x){
+  const t=today(),start=windowStart();
+  const counts={};x.recent.forEach(s=>counts[s.date]=(counts[s.date]||0)+1);
+  const g0=new Date(start);g0.setDate(g0.getDate()-g0.getDay());
+  const cell=12,gap=3,top=16;
+  let cols=0,rects="",labels="",lastMonth=-1;
+  for(let d=new Date(g0),i=0;d<=t;d.setDate(d.getDate()+1),i++){
+    const col=Math.floor(i/7),row=d.getDay();cols=col+1;
+    if(row===0&&d.getMonth()!==lastMonth){const probe=new Date(d);probe.setDate(probe.getDate()+6);if(d>=start||probe>=start){labels+=`<text x="${col*(cell+gap)}" y="10" font-size="10" fill="#6a7570" font-family="Kanchenjunga, sans-serif">${MON[(d>=start?d:probe).getMonth()]}</text>`;lastMonth=(d>=start?d:probe).getMonth()}}
+    if(d<start)continue;
+    const c=counts[ymd(d)]||0;
+    const fill=c?x.look.accent:"#d9dcd1",op=c?(c===1?.5:c===2?.75:1):.55;
+    rects+=`<rect x="${col*(cell+gap)}" y="${top+row*(cell+gap)}" width="${cell}" height="${cell}" rx="2.5" fill="${fill}" fill-opacity="${op}"><title>${fmt(d)}: ${c} sighting${c===1?"":"s"}</title></rect>`;
+  }
+  const w=cols*(cell+gap),h=top+7*(cell+gap);
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="Daily sightings over the last 3 months">${labels}${rects}</svg>`;
+}
+
+function monthBars(x){
+  const t=today(),start=windowStart();
+  const months=[];const m=new Date(start.getFullYear(),start.getMonth(),1);
+  while(m<=t){months.push({y:m.getFullYear(),mo:m.getMonth()});m.setMonth(m.getMonth()+1)}
+  const rows=months.map(o=>({...o,n:x.recent.filter(s=>{const d=parseD(s.date);return d&&d.getFullYear()===o.y&&d.getMonth()===o.mo}).length}));
+  const max=Math.max(1,...rows.map(r=>r.n));
+  return rows.map((r,i)=>`<div class="mrow"><span>${MON[r.mo]}${i===0&&start.getDate()>1?"*":""}</span><div class="bar"><i style="width:${(r.n/max)*100}%;background:${x.look.accent}"></i></div><b>${r.n}</b></div>`).join("")+(start.getDate()>1?`<div style="font-size:11px;color:var(--muted)">* from ${fmt(start)}</div>`:"");
+}
+
+function openSheet(key,refresh){
+  const x=model().find(m=>m.id===key);
+  if(!x){closeSheet();return}
+  openKey=key;
+  const places={};x.recent.forEach(s=>{const p=placeLabel(s.place);places[p]=(places[p]||0)+1});
+  const order=Object.entries(places).sort((a,b)=>b[1]-a[1]);
+  const firstD=parseD(x.first);
+  const sheet=document.getElementById("sheet");
+  sheet.innerHTML=`
+    <button class="close" id="closeBtn" aria-label="Close">Close ✕</button>
+    <div class="left">
+      <div class="art">${birdArt(x)}</div>
+      <div class="no">Species ${x.no}${firstD?" · first recorded "+esc(fmtY(firstD)):""}</div>
+      ${x.b.notes?`<p style="font-size:14px;color:var(--muted);margin:8px 0 0">${esc(x.b.notes)}</p>`:""}
+    </div>
+    <div>
+      <h2 id="dName">${esc(x.b.name)}</h2>
+      <div class="sci">${esc(x.look.sci)}</div>
+      <div class="big"><b>${x.recent.length}</b><span>sighting${x.recent.length===1?"":"s"} in the last 3 months${x.ss.length>x.recent.length?` · ${x.ss.length} all time`:""}</span></div>
+      <div class="sect">Day by day</div>
+      <div class="heat">${heatmap(x)}</div>
+      <div class="sect">By month</div>
+      <div class="months">${monthBars(x)}</div>
+      ${order.length?`<div class="sect">Where</div><div class="places">${order.map(([p,n])=>`<span>${esc(p)} <b>${n}</b></span>`).join("")}</div>`:""}
+      <div class="sect">Log</div>
+      ${x.ss.length?`<ul class="log">${x.ss.slice(0,12).map(s=>{const d=parseD(s.date);return `<li><time>${d?esc(fmt(d)):""}</time><span>${esc(placeLabel(s.place))}${s.count>1?` · ${esc(s.count)} birds`:""}${s.note?` <em>· ${esc(s.note)}</em>`:""}</span></li>`}).join("")}</ul>`:`<p style="color:var(--muted);font-size:14px;margin:0">No sightings logged yet.</p>`}
+    </div>`;
+  const ov=document.getElementById("overlay");
+  ov.classList.add("open");ov.setAttribute("aria-hidden","false");
+  document.getElementById("closeBtn").addEventListener("click",closeSheet);
+  if(!refresh)document.getElementById("closeBtn").focus();
+}
+function closeSheet(){openKey=null;const ov=document.getElementById("overlay");ov.classList.remove("open");ov.setAttribute("aria-hidden","true")}
+document.getElementById("overlay").addEventListener("click",e=>{if(e.target.id==="overlay")closeSheet()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&openKey)closeSheet()});
+
+/* ---------- data ---------- */
+function status(msg){const m=document.getElementById("main");if(!birds.size)m.innerHTML=`<p class="status">${esc(msg)}</p>`}
+/* Data lives in data/journal.json — add birds and sightings there. */
+(async()=>{
+  try{
+    const res=await fetch("data/journal.json",{cache:"no-cache"});
+    if(!res.ok)throw new Error(res.status);
+    const data=await res.json();
+    birds=new Map();(data.birds||[]).forEach(b=>{if(b&&b.id&&b.name)birds.set(b.id,b)});
+    sightings=[];(data.sightings||[]).forEach(v=>{if(v&&v.bird&&parseD(v.date))sightings.push({...v,date:ymd(parseD(v.date))})});
+    render();
+  }catch(e){
+    document.getElementById("main").innerHTML=`<p class="status">The journal couldn't be loaded. Try reloading the page.</p>`;
+  }
+})();
+</script>
+</body>
+</html>
