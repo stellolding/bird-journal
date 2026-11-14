@@ -5,7 +5,8 @@
     {"id": "great-blue-heron", "name": "Great Blue Heron", "plate": 3, "firstSeen": "2026-10-29", "painting": "paintings/great-blue-heron.jpg"},
     {"id": "american-white-pelican", "name": "American White Pelican", "plate": 4, "firstSeen": "2026-11-03", "painting": "paintings/american-white-pelican.jpg"},
     {"id": "western-bluebird", "name": "Western Bluebird", "plate": 5, "firstSeen": "2026-11-09", "painting": "paintings/western-bluebird.jpg"},
-    {"id": "annas-hummingbird", "name": "Anna's Hummingbird", "plate": 6, "firstSeen": "2026-11-13", "painting": "paintings/annas-hummingbird.jpg"}
+    {"id": "annas-hummingbird", "name": "Anna's Hummingbird", "plate": 6, "firstSeen": "2026-11-13", "painting": "paintings/annas-hummingbird.jpg"},
+    {"id": "northern-mockingbird", "name": "Northern Mockingbird", "plate": 7, "firstSeen": "2026-11-13"}
   ],
   "sightings": [
     {"bird": "double-crested-cormorant", "date": "2026-10-29", "place": "Park"},
@@ -14,6 +15,7 @@
     {"bird": "american-white-pelican", "date": "2026-11-03", "place": "Park"},
     {"bird": "american-white-pelican", "date": "2026-11-05", "place": "Park"},
     {"bird": "western-bluebird", "date": "2026-11-09", "place": "Backyard"},
-    {"bird": "annas-hummingbird", "date": "2026-11-13", "place": "Backyard"}
+    {"bird": "annas-hummingbird", "date": "2026-11-13", "place": "Backyard"},
+    {"bird": "northern-mockingbird", "date": "2026-11-13", "place": "Backyard"}
   ]
 }
