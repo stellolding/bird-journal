@@ -16,6 +16,7 @@
     {"bird": "american-white-pelican", "date": "2026-11-05", "place": "Park"},
     {"bird": "western-bluebird", "date": "2026-11-09", "place": "Backyard"},
     {"bird": "annas-hummingbird", "date": "2026-11-13", "place": "Backyard"},
-    {"bird": "northern-mockingbird", "date": "2026-11-13", "place": "Backyard"}
+    {"bird": "northern-mockingbird", "date": "2026-11-13", "place": "Backyard"},
+    {"bird": "northern-mockingbird", "date": "2026-11-15", "place": "Backyard"}
   ]
 }
