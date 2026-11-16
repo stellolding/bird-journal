@@ -7,8 +7,7 @@
     {"id": "western-bluebird", "name": "Western Bluebird", "plate": 5, "firstSeen": "2026-11-09", "painting": "paintings/western-bluebird.jpg"},
     {"id": "annas-hummingbird", "name": "Anna's Hummingbird", "plate": 6, "firstSeen": "2026-11-13", "painting": "paintings/annas-hummingbird.jpg"},
     {"id": "northern-mockingbird", "name": "Northern Mockingbird", "plate": 7, "firstSeen": "2026-11-13", "painting": "paintings/northern-mockingbird.jpg"},
-    {"id": "darker-pied-billed-grebe", "name": "Darker Pied-billed Grebe", "plate": 8, "firstSeen": "2026-11-16", "sci": "Podilymbus podiceps"},
-    {"id": "brown-pied-billed-grebe", "name": "Brown Pied-billed Grebe", "plate": 9, "firstSeen": "2026-11-16", "sci": "Podilymbus podiceps"}
+    {"id": "brown-pied-billed-grebe", "name": "Brown Pied-billed Grebe", "plate": 8, "firstSeen": "2026-11-16", "sci": "Podilymbus podiceps"}
   ],
   "sightings": [
     {"bird": "double-crested-cormorant", "date": "2026-10-29", "place": "Park"},
@@ -20,7 +19,7 @@
     {"bird": "annas-hummingbird", "date": "2026-11-13", "place": "Backyard"},
     {"bird": "northern-mockingbird", "date": "2026-11-13", "place": "Backyard"},
     {"bird": "northern-mockingbird", "date": "2026-11-15", "place": "Backyard"},
-    {"bird": "darker-pied-billed-grebe", "date": "2026-11-16", "place": "Park"},
+    {"bird": "american-coot", "date": "2026-11-16", "place": "Park"},
     {"bird": "brown-pied-billed-grebe", "date": "2026-11-16", "place": "Park"}
   ]
 }
