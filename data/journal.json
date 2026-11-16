@@ -9,7 +9,8 @@
     {"id": "northern-mockingbird", "name": "Northern Mockingbird", "plate": 7, "firstSeen": "2026-11-13", "painting": "paintings/northern-mockingbird.jpg"},
     {"id": "brown-pied-billed-grebe", "name": "Brown Pied-billed Grebe", "plate": 8, "firstSeen": "2026-11-16", "sci": "Podilymbus podiceps"},
     {"id": "song-sparrow", "name": "Song Sparrow", "plate": 9, "firstSeen": "2026-11-16", "sci": "Melospiza melodia"},
-    {"id": "says-phoebe", "name": "Say's Phoebe", "plate": 10, "firstSeen": "2026-11-16", "sci": "Sayornis saya"}
+    {"id": "says-phoebe", "name": "Say's Phoebe", "plate": 10, "firstSeen": "2026-11-16", "sci": "Sayornis saya"},
+    {"id": "bushtit", "name": "Bushtit", "plate": 11, "firstSeen": "2026-11-16", "sci": "Psaltriparus minimus"}
   ],
   "sightings": [
     {"bird": "double-crested-cormorant", "date": "2026-10-29", "place": "Park"},
@@ -25,6 +26,7 @@
     {"bird": "brown-pied-billed-grebe", "date": "2026-11-16", "place": "Park"},
     {"bird": "great-blue-heron", "date": "2026-11-16", "place": "Park"},
     {"bird": "song-sparrow", "date": "2026-11-16", "place": "Park"},
-    {"bird": "says-phoebe", "date": "2026-11-16", "place": "Park"}
+    {"bird": "says-phoebe", "date": "2026-11-16", "place": "Park"},
+    {"bird": "bushtit", "date": "2026-11-16", "place": "Near home"}
   ]
 }
