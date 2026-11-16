@@ -7,10 +7,10 @@
     {"id": "western-bluebird", "name": "Western Bluebird", "plate": 5, "firstSeen": "2026-11-09", "painting": "paintings/western-bluebird.jpg"},
     {"id": "annas-hummingbird", "name": "Anna's Hummingbird", "plate": 6, "firstSeen": "2026-11-13", "painting": "paintings/annas-hummingbird.jpg"},
     {"id": "northern-mockingbird", "name": "Northern Mockingbird", "plate": 7, "firstSeen": "2026-11-13", "painting": "paintings/northern-mockingbird.jpg"},
-    {"id": "brown-pied-billed-grebe", "name": "Brown Pied-billed Grebe", "plate": 8, "firstSeen": "2026-11-16", "sci": "Podilymbus podiceps"},
-    {"id": "song-sparrow", "name": "Song Sparrow", "plate": 9, "firstSeen": "2026-11-16", "sci": "Melospiza melodia"},
-    {"id": "says-phoebe", "name": "Say's Phoebe", "plate": 10, "firstSeen": "2026-11-16", "sci": "Sayornis saya"},
-    {"id": "bushtit", "name": "Bushtit", "plate": 11, "firstSeen": "2026-11-16", "sci": "Psaltriparus minimus"}
+    {"id": "brown-pied-billed-grebe", "name": "Brown Pied-billed Grebe", "plate": 8, "firstSeen": "2026-11-16", "sci": "Podilymbus podiceps", "painting": "paintings/brown-pied-billed-grebe.jpg"},
+    {"id": "song-sparrow", "name": "Song Sparrow", "plate": 9, "firstSeen": "2026-11-16", "sci": "Melospiza melodia", "painting": "paintings/song-sparrow.jpg"},
+    {"id": "says-phoebe", "name": "Say's Phoebe", "plate": 10, "firstSeen": "2026-11-16", "sci": "Sayornis saya", "painting": "paintings/says-phoebe.jpg"},
+    {"id": "bushtit", "name": "Bushtit", "plate": 11, "firstSeen": "2026-11-16", "sci": "Psaltriparus minimus", "painting": "paintings/bushtit.jpg"}
   ],
   "sightings": [
     {"bird": "double-crested-cormorant", "date": "2026-10-29", "place": "Park"},
