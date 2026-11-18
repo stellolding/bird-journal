@@ -50,9 +50,27 @@ h1{font-family:var(--display);font-weight:400;font-size:44px;line-height:1;margi
 .latest strong{color:var(--ink);font-weight:500}
 
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
-.plate{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:14px 16px 16px;position:relative;transition:transform .2s ease, box-shadow .2s ease}
-.plate:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px rgba(34,48,44,.35)}
-.plate:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.plate{box-sizing:border-box;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:14px 16px 16px;position:relative;transition:transform .2s ease, box-shadow .2s ease}
+.plate:has(.open:hover){transform:translateY(-2px);box-shadow:0 10px 24px -14px rgba(34,48,44,.35)}
+.plate .open{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;flex:1;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.plate .open:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:2px}
+.acc{margin-top:10px;border-top:1px solid var(--rule)}
+.acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0 2px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s ease;margin-right:3px}
+.acc[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.acc summary:hover{color:var(--ink)}
+.acc summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.acc ul{list-style:none;margin:4px 0 0;padding:0}
+.acc li{font-size:13.5px;line-height:1.5;padding:7px 0 7px 16px;position:relative}
+.acc li+li{border-top:1px dashed var(--rule)}
+.acc li::before{content:"";position:absolute;left:1px;top:14px;width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.7}
+.toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin:-12px 0 20px}
+.toolbar .latest{margin:0}
+.toggle{all:unset;cursor:pointer;font-size:13px;color:var(--accent);border:1px solid var(--rule);border-radius:999px;padding:7px 14px;background:var(--card);touch-action:manipulation}
+.toggle:hover{border-color:var(--accent)}
+.toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+body.locked{overflow:hidden}
 .plate .no{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
 .chip{font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:var(--accent);color:#fff}
 .chip.ghost{background:transparent;color:var(--muted);border:1px solid var(--rule)}
@@ -75,7 +93,7 @@ h1{font-family:var(--display);font-weight:400;font-size:44px;line-height:1;margi
 .overlay .sheet{margin:auto}
 .overlay.open{display:flex}
 .sheet{background:var(--card);border:1px solid var(--rule);border-radius:6px;max-width:820px;width:100%;padding:28px;display:grid;grid-template-columns:300px 1fr;gap:28px;position:relative;box-shadow:0 30px 60px -30px rgba(20,30,28,.5)}
-.close{all:unset;cursor:pointer;position:absolute;top:12px;right:14px;font-size:13px;color:var(--muted);padding:6px 8px;border-radius:4px}
+.close{all:unset;cursor:pointer;position:absolute;top:10px;right:10px;font-size:13px;color:var(--muted);padding:10px 12px;border-radius:999px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;z-index:2}
 .close:hover{color:var(--ink)}
 .close:focus-visible{outline:2px solid var(--accent)}
 .sheet .art .paint{width:100%;height:auto;display:block}
@@ -102,20 +120,18 @@ h1{font-family:var(--display);font-weight:400;font-size:44px;line-height:1;margi
 .left{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .left .art{width:100%}
 .left .no{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:10px}
-.facts{text-align:left;width:100%;margin-top:18px;padding:4px 16px 12px;border:1px solid var(--rule);border-radius:4px;background:var(--paper)}
-.facts .sect{margin:12px 0 6px}
-.facts ul{list-style:none;margin:0;padding:0}
-.facts li{font-size:14px;line-height:1.5;padding:8px 0 8px 18px;position:relative}
-.facts li+li{border-top:1px dashed var(--rule)}
-.facts li::before{content:"";position:absolute;left:2px;top:15px;width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.7}
 
 @media (max-width:720px){
-  .sheet{grid-template-columns:1fr;padding:22px}
+  .sheet{grid-template-columns:1fr;padding:22px;padding-top:56px}
+  .close{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;width:44px;height:44px;padding:0;display:grid;place-items:center;font-size:0;background:var(--card);border:1px solid var(--rule);box-shadow:0 4px 14px -4px rgba(20,30,28,.35);color:var(--ink)}
+  .close::before{content:"✕";font-size:18px;line-height:1}
+  .overlay{padding:16px 12px}
   .sheet .art{max-width:320px}
   .empty{grid-template-columns:1fr}
   h1{font-size:36px}
 }
-@media (prefers-reduced-motion:reduce){.plate{transition:none}.plate:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.plate{transition:none}.plate:has(.open:hover){transform:none}.acc summary::after{transition:none}}
+@media (hover:none){.plate:has(.open:hover){transform:none;box-shadow:none}}
 </style>
 </head>
 <body>
@@ -127,7 +143,10 @@ h1{font-family:var(--display);font-weight:400;font-size:44px;line-height:1;margi
     </div>
     <div class="ledger" id="ledger"></div>
   </header>
-  <p class="latest" id="latest" hidden></p>
+  <div class="toolbar">
+    <p class="latest" id="latest" hidden></p>
+    <button class="toggle" id="expandAll" type="button" aria-pressed="false" hidden>Show all facts</button>
+  </div>
   <main id="main"><p class="status">Opening your journal…</p></main>
 </div>
 
@@ -340,20 +359,44 @@ function render(){
 
   if(!list.length){main.innerHTML=emptyState();return}
   main.innerHTML=`<div class="grid">${list.map(card).join("")}</div>`;
-  main.querySelectorAll(".plate[data-key]").forEach(el=>el.addEventListener("click",()=>openSheet(el.dataset.key)));
+  main.querySelectorAll(".plate .open[data-key]").forEach(el=>el.addEventListener("click",()=>openSheet(el.dataset.key)));
+  main.querySelectorAll(".acc").forEach(d=>d.addEventListener("toggle",syncExpandBtn));
+  syncExpandBtn();
   if(openKey)openSheet(openKey,true);
 }
 
 function card(x){
   const lastD=parseD(x.last);
-  return `<button class="plate" data-key="${esc(x.id)}" aria-label="${esc(x.b.name)}: ${x.recent.length} sightings in the last 3 months">
-    <div class="no"><span>Species ${x.no}</span></div>
-    ${birdArt(x)}
-    <h2>${esc(x.b.name)}</h2>
-    <div class="sci">${esc(x.look.sci)||"&nbsp;"}</div>
-    <div class="meta"><span><b>${x.recent.length}×</b> in 3 mo</span><span>${lastD?"last seen "+esc(rel(lastD)):"not yet logged"}</span></div>
-  </button>`;
+  const facts=Array.isArray(x.b.facts)?x.b.facts.filter(f=>typeof f==="string"&&f.trim()):[];
+  return `<article class="plate">
+    <button class="open" type="button" data-key="${esc(x.id)}" aria-label="${esc(x.b.name)}: ${x.recent.length} sightings in the last 3 months. Open details">
+      <div class="no"><span>Species ${x.no}</span></div>
+      ${birdArt(x)}
+      <h2>${esc(x.b.name)}</h2>
+      <div class="sci">${esc(x.look.sci)||"&nbsp;"}</div>
+      <div class="meta"><span><b>${x.recent.length}×</b> in 3 mo</span><span>${lastD?"last seen "+esc(rel(lastD)):"not yet logged"}</span></div>
+    </button>
+    ${facts.length?`<details class="acc"${factsOpen?" open":""}><summary>Remember it by</summary><ul>${facts.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></details>`:""}
+  </article>`;
 }
+
+/* expand / collapse every card's facts at once; remembered per browser */
+let factsOpen=false;
+try{factsOpen=localStorage.getItem("factsOpen")==="1"}catch(e){}
+function syncExpandBtn(){
+  const all=[...document.querySelectorAll(".acc")],btn=document.getElementById("expandAll");
+  btn.hidden=!all.length;
+  const allOpen=all.length&&all.every(d=>d.open);
+  btn.textContent=allOpen?"Hide all facts":"Show all facts";
+  btn.setAttribute("aria-pressed",allOpen?"true":"false");
+}
+document.getElementById("expandAll").addEventListener("click",()=>{
+  const all=[...document.querySelectorAll(".acc")];
+  factsOpen=!all.every(d=>d.open);
+  all.forEach(d=>d.open=factsOpen);
+  try{localStorage.setItem("factsOpen",factsOpen?"1":"0")}catch(e){}
+  syncExpandBtn();
+});
 
 function emptyState(){
   const ex=LIB["western-bluebird"];
@@ -413,9 +456,7 @@ function openSheet(key,refresh){
     <div class="left">
       <div class="art">${birdArt(x)}</div>
       <div class="no">Species ${x.no}${firstD?" · first recorded "+esc(fmtY(firstD)):""}</div>
-      ${x.b.notes?`<p style="font-size:14px;color:var(--muted);margin:8px 0 0">${esc(x.b.notes)}</p>`:""}
-      ${Array.isArray(x.b.facts)&&x.b.facts.length?`<aside class="facts"><div class="sect">Remember it by</div><ul>${x.b.facts.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></aside>`:""}
-    </div>
+      ${x.b.notes?`<p style="font-size:14px;color:var(--muted);margin:8px 0 0">${esc(x.b.notes)}</p>`:""}    </div>
     <div>
       <h2 id="dName">${esc(x.b.name)}</h2>
       <div class="sci">${esc(x.look.sci)}</div>
@@ -430,10 +471,12 @@ function openSheet(key,refresh){
     </div>`;
   const ov=document.getElementById("overlay");
   ov.classList.add("open");ov.setAttribute("aria-hidden","false");
-  document.getElementById("closeBtn").addEventListener("click",closeSheet);
-  if(!refresh)document.getElementById("closeBtn").focus();
+  document.body.classList.add("locked");
+  if(!refresh)ov.scrollTop=0;
+  document.getElementById("closeBtn").addEventListener("click",e=>{e.stopPropagation();closeSheet()});
+  if(!refresh)document.getElementById("closeBtn").focus({preventScroll:true});
 }
-function closeSheet(){openKey=null;const ov=document.getElementById("overlay");ov.classList.remove("open");ov.setAttribute("aria-hidden","true")}
+function closeSheet(){openKey=null;const ov=document.getElementById("overlay");ov.classList.remove("open");ov.setAttribute("aria-hidden","true");document.body.classList.remove("locked")}
 document.getElementById("overlay").addEventListener("click",e=>{if(e.target.id==="overlay")closeSheet()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&openKey)closeSheet()});
 
