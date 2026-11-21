@@ -21,7 +21,9 @@
     {"id": "says-phoebe", "name": "Say's Phoebe", "plate": 10, "firstSeen": "2026-11-16", "sci": "Sayornis saya", "painting": "paintings/says-phoebe.jpg",
       "facts": ["It's named after Thomas Say, a pioneering American insect expert, which fits a bird that spends its day catching insects.", "It almost never stops bobbing its tail while perched."]},
     {"id": "bushtit", "name": "Bushtit", "plate": 11, "firstSeen": "2026-11-16", "sci": "Psaltriparus minimus", "painting": "paintings/bushtit.jpg",
-      "facts": ["It weighs about as much as a nickel.", "You can tell males from females by their eyes: females have pale yellow eyes, males have dark ones."]}
+      "facts": ["It weighs about as much as a nickel.", "You can tell males from females by their eyes: females have pale yellow eyes, males have dark ones."]},
+    {"id": "turkey-vulture", "name": "Turkey Vulture", "plate": 12, "firstSeen": "2026-11-20", "sci": "Cathartes aura",
+      "facts": ["When something gets too close, it throws up on it, which, considering it eats dead animals, works remarkably well.", "Look for wings held up in a shallow V and a wobbly, side-to-side glide with hardly a flap."]}
   ],
   "sightings": [
     {"bird": "double-crested-cormorant", "date": "2026-10-29", "place": "Park"},
@@ -39,6 +41,7 @@
     {"bird": "song-sparrow", "date": "2026-11-16", "place": "Park"},
     {"bird": "says-phoebe", "date": "2026-11-16", "place": "Park"},
     {"bird": "bushtit", "date": "2026-11-16", "place": "Near home"},
-    {"bird": "northern-mockingbird", "date": "2026-11-18", "place": "Backyard"}
+    {"bird": "northern-mockingbird", "date": "2026-11-18", "place": "Backyard"},
+    {"bird": "turkey-vulture", "date": "2026-11-20", "place": "Near home"}
   ]
 }
