@@ -23,7 +23,11 @@
     {"id": "bushtit", "name": "Bushtit", "plate": 11, "firstSeen": "2026-11-16", "sci": "Psaltriparus minimus", "painting": "paintings/bushtit.jpg",
       "facts": ["It weighs about as much as a nickel.", "You can tell males from females by their eyes: females have pale yellow eyes, males have dark ones."]},
     {"id": "turkey-vulture", "name": "Turkey Vulture", "plate": 12, "firstSeen": "2026-11-20", "sci": "Cathartes aura", "painting": "paintings/turkey-vulture.jpg",
-      "facts": ["When something gets too close, it throws up on it, which, considering it eats dead animals, works remarkably well.", "Look for wings held up in a shallow V and a wobbly, side-to-side glide with hardly a flap."]}
+      "facts": ["When something gets too close, it throws up on it, which, considering it eats dead animals, works remarkably well.", "Look for wings held up in a shallow V and a wobbly, side-to-side glide with hardly a flap."]},
+    {"id": "house-finch", "name": "House Finch", "plate": 13, "firstSeen": "2026-11-21", "sci": "Haemorhous mexicanus",
+      "facts": ["Eastern House Finches all descend from caged \"Hollywood Finches\" that New York pet dealers set loose in 1940 to dodge the law.", "A male's red comes from pigments in what he eats, so the reddest males are the best-fed ones."]},
+    {"id": "chestnut-backed-chickadee", "name": "Chestnut-backed Chickadee", "plate": 14, "firstSeen": "2026-11-21", "sci": "Poecile rufescens",
+      "facts": ["Its nest is up to half fur, and it tucks a little fur blanket over the eggs whenever it leaves.", "Along the central California coast its sides are grey instead of chestnut, so look for the rusty patch on its back."]}
   ],
   "sightings": [
     {"bird": "double-crested-cormorant", "date": "2026-10-29", "place": "Park"},
@@ -44,6 +48,8 @@
     {"bird": "northern-mockingbird", "date": "2026-11-18", "place": "Backyard"},
     {"bird": "turkey-vulture", "date": "2026-11-20", "place": "Near home"},
     {"bird": "says-phoebe", "date": "2026-11-20", "place": "Near home"},
-    {"bird": "annas-hummingbird", "date": "2026-11-20", "place": "Near home"}
+    {"bird": "annas-hummingbird", "date": "2026-11-20", "place": "Near home"},
+    {"bird": "house-finch", "date": "2026-11-21", "place": "Backyard", "note": "at the feeder"},
+    {"bird": "chestnut-backed-chickadee", "date": "2026-11-21", "place": "Backyard", "note": "at the feeder"}
   ]
 }
