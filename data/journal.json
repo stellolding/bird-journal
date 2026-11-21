@@ -43,6 +43,7 @@
     {"bird": "bushtit", "date": "2026-11-16", "place": "Near home"},
     {"bird": "northern-mockingbird", "date": "2026-11-18", "place": "Backyard"},
     {"bird": "turkey-vulture", "date": "2026-11-20", "place": "Near home"},
-    {"bird": "says-phoebe", "date": "2026-11-20", "place": "Near home"}
+    {"bird": "says-phoebe", "date": "2026-11-20", "place": "Near home"},
+    {"bird": "annas-hummingbird", "date": "2026-11-20", "place": "Near home"}
   ]
 }
