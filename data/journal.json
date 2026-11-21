@@ -22,7 +22,7 @@
       "facts": ["It's named after Thomas Say, a pioneering American insect expert, which fits a bird that spends its day catching insects.", "It almost never stops bobbing its tail while perched."]},
     {"id": "bushtit", "name": "Bushtit", "plate": 11, "firstSeen": "2026-11-16", "sci": "Psaltriparus minimus", "painting": "paintings/bushtit.jpg",
       "facts": ["It weighs about as much as a nickel.", "You can tell males from females by their eyes: females have pale yellow eyes, males have dark ones."]},
-    {"id": "turkey-vulture", "name": "Turkey Vulture", "plate": 12, "firstSeen": "2026-11-20", "sci": "Cathartes aura",
+    {"id": "turkey-vulture", "name": "Turkey Vulture", "plate": 12, "firstSeen": "2026-11-20", "sci": "Cathartes aura", "painting": "paintings/turkey-vulture.jpg",
       "facts": ["When something gets too close, it throws up on it, which, considering it eats dead animals, works remarkably well.", "Look for wings held up in a shallow V and a wobbly, side-to-side glide with hardly a flap."]}
   ],
   "sightings": [
