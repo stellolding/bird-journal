@@ -12,8 +12,8 @@
       "facts": ["It isn't really blue. There's no blue pigment in its feathers, just tiny structures that scatter light like the sky.", "In winter it gorges on mistletoe berries, then plants new mistletoe by pooping out the seeds on branches."]},
     {"id": "annas-hummingbird", "name": "Anna's Hummingbird", "plate": 6, "firstSeen": "2026-11-13", "painting": "paintings/annas-hummingbird.jpg",
       "facts": ["Its heart can beat more than 1,200 times a minute.", "It's named after Anna Masséna, a 19th-century French duchess whose husband collected birds."]},
-    {"id": "northern-mockingbird", "name": "Northern Mockingbird", "plate": 7, "firstSeen": "2026-11-13", "painting": "paintings/northern-mockingbird.jpg",
-      "facts": ["A male still singing all night is usually a bachelor trying to attract a mate.", "It remembers the faces of people who came near its nest and dive-bombs them, while ignoring everyone else."]},
+    {"id": "yellow-rumped-warbler", "name": "Yellow-rumped Warbler", "plate": 7, "firstSeen": "2026-11-13", "sci": "Setophaga coronata",
+      "facts": ["Birders nickname it \"butter butt\" for the bright yellow patch on its rump.", "It's the only warbler that can digest the waxy coating on bayberries, which lets it winter farther north than its cousins."]},
     {"id": "brown-pied-billed-grebe", "name": "Brown Pied-billed Grebe", "plate": 8, "firstSeen": "2026-11-16", "sci": "Podilymbus podiceps", "painting": "paintings/brown-pied-billed-grebe.jpg",
       "facts": ["It can sink slowly like a submarine until only its head shows. Old nicknames include \"hell-diver\" and \"water witch.\"", "It eats its own feathers, which may protect its stomach from sharp fish bones."]},
     {"id": "song-sparrow", "name": "Song Sparrow", "plate": 9, "firstSeen": "2026-11-16", "sci": "Melospiza melodia", "painting": "paintings/song-sparrow.jpg",
@@ -29,9 +29,7 @@
     {"id": "chestnut-backed-chickadee", "name": "Chestnut-backed Chickadee", "plate": 14, "firstSeen": "2026-11-21", "sci": "Poecile rufescens",
       "facts": ["Its nest is up to half fur, and it tucks a little fur blanket over the eggs whenever it leaves.", "Along the central California coast its sides are grey instead of chestnut, so look for the rusty patch on its back."]},
     {"id": "dark-eyed-junco", "name": "Dark-eyed Junco", "plate": 15, "firstSeen": "2026-11-22", "sci": "Junco hyemalis",
-      "facts": ["People call it the \"snowbird\" because flocks show up at feeders just as the cold weather arrives.", "Watch for the bright white outer tail feathers it flashes every time it flies off."]},
-    {"id": "yellow-rumped-warbler", "name": "Yellow-rumped Warbler", "plate": 16, "firstSeen": "2026-11-22", "sci": "Setophaga coronata",
-      "facts": ["Birders nickname it \"butter butt\" for the bright yellow patch on its rump.", "It's the only warbler that can digest the waxy coating on bayberries, which lets it winter farther north than its cousins."]}
+      "facts": ["People call it the \"snowbird\" because flocks show up at feeders just as the cold weather arrives.", "Watch for the bright white outer tail feathers it flashes every time it flies off."]}
   ],
   "sightings": [
     {"bird": "double-crested-cormorant", "date": "2026-10-29", "place": "Park"},
@@ -41,15 +39,15 @@
     {"bird": "american-white-pelican", "date": "2026-11-05", "place": "Park"},
     {"bird": "western-bluebird", "date": "2026-11-09", "place": "Backyard"},
     {"bird": "annas-hummingbird", "date": "2026-11-13", "place": "Backyard"},
-    {"bird": "northern-mockingbird", "date": "2026-11-13", "place": "Backyard"},
-    {"bird": "northern-mockingbird", "date": "2026-11-15", "place": "Backyard"},
+    {"bird": "yellow-rumped-warbler", "date": "2026-11-13", "place": "Backyard"},
+    {"bird": "yellow-rumped-warbler", "date": "2026-11-15", "place": "Backyard"},
     {"bird": "american-coot", "date": "2026-11-16", "place": "Park"},
     {"bird": "brown-pied-billed-grebe", "date": "2026-11-16", "place": "Park"},
     {"bird": "great-blue-heron", "date": "2026-11-16", "place": "Park"},
     {"bird": "song-sparrow", "date": "2026-11-16", "place": "Park"},
     {"bird": "says-phoebe", "date": "2026-11-16", "place": "Park"},
     {"bird": "bushtit", "date": "2026-11-16", "place": "Near home"},
-    {"bird": "northern-mockingbird", "date": "2026-11-18", "place": "Backyard"},
+    {"bird": "yellow-rumped-warbler", "date": "2026-11-18", "place": "Backyard"},
     {"bird": "turkey-vulture", "date": "2026-11-20", "place": "Near home"},
     {"bird": "says-phoebe", "date": "2026-11-20", "place": "Near home"},
     {"bird": "annas-hummingbird", "date": "2026-11-20", "place": "Near home"},
@@ -58,7 +56,6 @@
     {"bird": "dark-eyed-junco", "date": "2026-11-22", "place": "Backyard", "note": "at the feeder"},
     {"bird": "chestnut-backed-chickadee", "date": "2026-11-22", "place": "Backyard", "note": "at the feeder"},
     {"bird": "house-finch", "date": "2026-11-22", "place": "Backyard", "note": "at the feeder"},
-    {"bird": "northern-mockingbird", "date": "2026-11-22", "place": "Backyard"},
     {"bird": "yellow-rumped-warbler", "date": "2026-11-22", "place": "Backyard"}
   ]
 }
