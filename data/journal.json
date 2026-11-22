@@ -29,7 +29,9 @@
     {"id": "chestnut-backed-chickadee", "name": "Chestnut-backed Chickadee", "plate": 14, "firstSeen": "2026-11-21", "sci": "Poecile rufescens",
       "facts": ["Its nest is up to half fur, and it tucks a little fur blanket over the eggs whenever it leaves.", "Along the central California coast its sides are grey instead of chestnut, so look for the rusty patch on its back."]},
     {"id": "dark-eyed-junco", "name": "Dark-eyed Junco", "plate": 15, "firstSeen": "2026-11-22", "sci": "Junco hyemalis",
-      "facts": ["People call it the \"snowbird\" because flocks show up at feeders just as the cold weather arrives.", "Watch for the bright white outer tail feathers it flashes every time it flies off."]}
+      "facts": ["People call it the \"snowbird\" because flocks show up at feeders just as the cold weather arrives.", "Watch for the bright white outer tail feathers it flashes every time it flies off."]},
+    {"id": "yellow-rumped-warbler", "name": "Yellow-rumped Warbler", "plate": 16, "firstSeen": "2026-11-22", "sci": "Setophaga coronata",
+      "facts": ["Birders nickname it \"butter butt\" for the bright yellow patch on its rump.", "It's the only warbler that can digest the waxy coating on bayberries, which lets it winter farther north than its cousins."]}
   ],
   "sightings": [
     {"bird": "double-crested-cormorant", "date": "2026-10-29", "place": "Park"},
@@ -56,6 +58,7 @@
     {"bird": "dark-eyed-junco", "date": "2026-11-22", "place": "Backyard", "note": "at the feeder"},
     {"bird": "chestnut-backed-chickadee", "date": "2026-11-22", "place": "Backyard", "note": "at the feeder"},
     {"bird": "house-finch", "date": "2026-11-22", "place": "Backyard", "note": "at the feeder"},
-    {"bird": "northern-mockingbird", "date": "2026-11-22", "place": "Backyard"}
+    {"bird": "northern-mockingbird", "date": "2026-11-22", "place": "Backyard"},
+    {"bird": "yellow-rumped-warbler", "date": "2026-11-22", "place": "Backyard"}
   ]
 }
