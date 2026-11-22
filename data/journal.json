@@ -27,7 +27,9 @@
     {"id": "house-finch", "name": "House Finch", "plate": 13, "firstSeen": "2026-11-21", "sci": "Haemorhous mexicanus",
       "facts": ["Eastern House Finches all descend from caged \"Hollywood Finches\" that New York pet dealers set loose in 1940 to dodge the law.", "A male's red comes from pigments in what he eats, so the reddest males are the best-fed ones."]},
     {"id": "chestnut-backed-chickadee", "name": "Chestnut-backed Chickadee", "plate": 14, "firstSeen": "2026-11-21", "sci": "Poecile rufescens",
-      "facts": ["Its nest is up to half fur, and it tucks a little fur blanket over the eggs whenever it leaves.", "Along the central California coast its sides are grey instead of chestnut, so look for the rusty patch on its back."]}
+      "facts": ["Its nest is up to half fur, and it tucks a little fur blanket over the eggs whenever it leaves.", "Along the central California coast its sides are grey instead of chestnut, so look for the rusty patch on its back."]},
+    {"id": "dark-eyed-junco", "name": "Dark-eyed Junco", "plate": 15, "firstSeen": "2026-11-22", "sci": "Junco hyemalis",
+      "facts": ["People call it the \"snowbird\" because flocks show up at feeders just as the cold weather arrives.", "Watch for the bright white outer tail feathers it flashes every time it flies off."]}
   ],
   "sightings": [
     {"bird": "double-crested-cormorant", "date": "2026-10-29", "place": "Park"},
@@ -50,6 +52,10 @@
     {"bird": "says-phoebe", "date": "2026-11-20", "place": "Near home"},
     {"bird": "annas-hummingbird", "date": "2026-11-20", "place": "Near home"},
     {"bird": "house-finch", "date": "2026-11-21", "place": "Backyard", "note": "at the feeder"},
-    {"bird": "chestnut-backed-chickadee", "date": "2026-11-21", "place": "Backyard", "note": "at the feeder"}
+    {"bird": "chestnut-backed-chickadee", "date": "2026-11-21", "place": "Backyard", "note": "at the feeder"},
+    {"bird": "dark-eyed-junco", "date": "2026-11-22", "place": "Backyard", "note": "at the feeder"},
+    {"bird": "chestnut-backed-chickadee", "date": "2026-11-22", "place": "Backyard", "note": "at the feeder"},
+    {"bird": "house-finch", "date": "2026-11-22", "place": "Backyard", "note": "at the feeder"},
+    {"bird": "northern-mockingbird", "date": "2026-11-22", "place": "Backyard"}
   ]
 }
