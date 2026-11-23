@@ -38,7 +38,9 @@
       "log": [{"date": "2026-11-22", "text": "They are some crazy divers and swimmers underwater. I got to see them in action through the clear lake water. It's wild."}]},
     {"id": "oak-titmouse", "name": "Oak Titmouse", "plate": 17, "firstSeen": "2026-11-22", "sci": "Baeolophus inornatus", "painting": "paintings/oak-titmouse.jpg",
       "facts": ["It was called the Plain Titmouse until 1996, when scientists split it from a nearly identical cousin, the Juniper Titmouse.", "Pairs mate for life, and a titmouse that doesn't find a partner its first fall gets shut out of territories until a spot opens up."],
-      "log": [{"date": "2026-11-22", "text": "They look a bit calm with their color, but for a rock star style mohawk haircut."}]}
+      "log": [{"date": "2026-11-22", "text": "They look a bit calm with their color, but for a rock star style mohawk haircut."}]},
+    {"id": "mallard", "name": "Mallard", "plate": 18, "firstSeen": "2026-11-23", "sci": "Anas platyrhynchos",
+      "facts": ["Only the female makes the classic \"quack\"; males give a quieter, raspy call.", "Almost every farm and pet duck you've seen is descended from the Mallard."]}
   ],
   "sightings": [
     {"bird": "double-crested-cormorant", "date": "2026-10-29", "place": "Park"},
@@ -70,6 +72,7 @@
     {"bird": "american-white-pelican", "date": "2026-11-22", "place": "Park"},
     {"bird": "brown-pied-billed-grebe", "date": "2026-11-22", "place": "Park"},
     {"bird": "oak-titmouse", "date": "2026-11-22", "place": "Backyard"},
-    {"bird": "double-crested-cormorant", "date": "2026-11-23", "place": "Park"}
+    {"bird": "double-crested-cormorant", "date": "2026-11-23", "place": "Park"},
+    {"bird": "mallard", "date": "2026-11-23", "place": "Park"}
   ]
 }
