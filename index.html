@@ -65,6 +65,20 @@ h1{font-family:var(--display);font-weight:400;font-size:44px;line-height:1;margi
 .acc li{font-size:13.5px;line-height:1.5;padding:7px 0 7px 16px;position:relative}
 .acc li+li{border-top:1px dashed var(--rule)}
 .acc li::before{content:"";position:absolute;left:1px;top:14px;width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.7}
+.acc.notes{border-top-style:dashed}
+.acc.notes li{padding-left:0}
+.acc.notes li::before{display:none}
+.acc.notes time{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.acc .count{font-size:11px;letter-spacing:0;margin-left:6px;padding:1px 7px;border-radius:999px;border:1px solid var(--rule);color:var(--muted)}
+.noteform textarea{width:100%;box-sizing:border-box;font:inherit;font-size:15px;line-height:1.5;padding:10px 12px;border:1px solid var(--rule);border-radius:4px;background:#fff;color:var(--ink);resize:vertical;min-height:84px}
+.noteform textarea:focus,.noteform input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.nf-row{display:flex;gap:10px;margin-top:8px;align-items:center;flex-wrap:wrap}
+.nf-row input{font:inherit;font-size:15px;padding:9px 10px;border:1px solid var(--rule);border-radius:4px;background:#fff;color:var(--ink)}
+.nf-row button{all:unset;cursor:pointer;font-size:15px;padding:10px 18px;border-radius:4px;background:var(--accent);color:#fff;touch-action:manipulation;margin-left:auto}
+.nf-row button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.nf-row button[disabled]{opacity:.55;cursor:default}
+.nf-msg{font-size:13px;color:var(--muted);margin:8px 0 0;min-height:1em}
+.nf-msg.err{color:#9a3b30}
 .toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin:-12px 0 20px}
 .toolbar .latest{margin:0}
 .toggle{all:unset;cursor:pointer;font-size:13px;color:var(--accent);border:1px solid var(--rule);border-radius:999px;padding:7px 14px;background:var(--card);touch-action:manipulation}
@@ -147,7 +161,7 @@ body.locked{overflow:hidden}
   </header>
   <div class="toolbar">
     <p class="latest" id="latest" hidden></p>
-    <button class="toggle" id="expandAll" type="button" aria-pressed="false" hidden>Show all facts</button>
+    <button class="toggle" id="expandAll" type="button" aria-pressed="false" hidden>Expand all</button>
   </div>
   <main id="main"><p class="status">Opening your journal…</p></main>
 </div>
@@ -379,7 +393,13 @@ function card(x){
       <div class="meta"><span><b>${x.recent.length}×</b> in 3 mo</span><span>${lastD?"last seen "+esc(rel(lastD)):"not yet logged"}</span></div>
     </button>
     ${facts.length?`<details class="acc"${factsOpen?" open":""}><summary>Remember it by</summary><ul>${facts.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></details>`:""}
+    ${fieldNotes(x).length?`<details class="acc notes"${factsOpen?" open":""}><summary>Field notes <span class="count">${fieldNotes(x).length}</span></summary><ul>${fieldNotes(x).map(n=>{const d=parseD(n.date);return `<li><time>${d?esc(fmtY(d)):""}</time>${esc(n.text)}</li>`}).join("")}</ul></details>`:""}
   </article>`;
+}
+/* the bird's own observation notes (bird.log in journal.json), newest first */
+function fieldNotes(x){
+  const log=Array.isArray(x.b.log)?x.b.log:[];
+  return log.filter(n=>n&&typeof n.text==="string"&&n.text.trim()&&parseD(n.date)).slice().sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0);
 }
 
 /* expand / collapse every card's facts at once; remembered per browser */
@@ -389,7 +409,7 @@ function syncExpandBtn(){
   const all=[...document.querySelectorAll(".acc")],btn=document.getElementById("expandAll");
   btn.hidden=!all.length;
   const allOpen=all.length&&all.every(d=>d.open);
-  btn.textContent=allOpen?"Hide all facts":"Show all facts";
+  btn.textContent=allOpen?"Collapse all":"Expand all";
   btn.setAttribute("aria-pressed",allOpen?"true":"false");
 }
 document.getElementById("expandAll").addEventListener("click",()=>{
@@ -470,13 +490,45 @@ function openSheet(key,refresh){
       ${order.length?`<div class="sect">Where</div><div class="places">${order.map(([p,n])=>`<span>${esc(p)} <b>${n}</b></span>`).join("")}</div>`:""}
       <div class="sect">Log</div>
       ${x.ss.length?`<ul class="log">${x.ss.slice(0,12).map(s=>{const d=parseD(s.date);return `<li><time>${d?esc(fmt(d)):""}</time><span>${esc(placeLabel(s.place))}${s.count>1?` · ${esc(s.count)} birds`:""}${s.note?` <em>· ${esc(s.note)}</em>`:""}</span></li>`}).join("")}</ul>`:`<p style="color:var(--muted);font-size:14px;margin:0">No sightings logged yet.</p>`}
+      <div class="sect">Add a field note</div>
+      <form class="noteform" id="noteForm" data-bird="${esc(x.id)}">
+        <textarea name="text" rows="3" maxlength="1000" placeholder="What did you notice? Behavior, calls, who it was with…" aria-label="Field note" required></textarea>
+        <div class="nf-row">
+          <input type="date" name="date" value="${ymd(today())}" max="${ymd(today())}" aria-label="Date" required>
+          <button type="submit">Save note</button>
+        </div>
+        <p class="nf-msg" role="status" aria-live="polite"></p>
+      </form>
     </div>`;
   const ov=document.getElementById("overlay");
   ov.classList.add("open");ov.setAttribute("aria-hidden","false");
   document.body.classList.add("locked");
   if(!refresh)ov.scrollTop=0;
   document.getElementById("closeBtn").addEventListener("click",e=>{e.stopPropagation();closeSheet()});
+  document.getElementById("noteForm").addEventListener("submit",saveNote);
   if(!refresh)document.getElementById("closeBtn").focus({preventScroll:true});
+}
+/* saves through /api/note, which commits the note to data/journal.json on GitHub (then Vercel redeploys) */
+async function saveNote(e){
+  e.preventDefault();
+  const form=e.currentTarget,btn=form.querySelector("button"),msg=form.querySelector(".nf-msg");
+  const text=form.text.value.trim(),date=form.date.value,bird=form.dataset.bird;
+  const say=(t,err)=>{msg.textContent=t;msg.classList.toggle("err",!!err)};
+  if(!text){say("Write something first.",true);form.text.focus();return}
+  if(!parseD(date)){say("Pick a date.",true);return}
+  btn.disabled=true;say("Saving…");
+  try{
+    const res=await fetch("/api/note",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({bird,date,text})});
+    if(!res.ok){
+      const why=res.status===401?"You've been signed out. Reload the page and sign in again."
+        :res.status===503?"Saving notes isn't set up yet: the site needs a GitHub token in Vercel."
+        :"Couldn't save the note. Try again in a moment.";
+      say(why,true);btn.disabled=false;return;
+    }
+    const b=birds.get(bird);if(b)b.log=[...(Array.isArray(b.log)?b.log:[]),{date,text}];
+    render();
+    const m=document.querySelector("#noteForm .nf-msg");if(m)m.textContent="Saved. It's on your card now and on other devices in about a minute.";
+  }catch(err){say("Couldn't reach the journal. Check your connection and try again.",true);btn.disabled=false}
 }
 function closeSheet(){openKey=null;const ov=document.getElementById("overlay");ov.classList.remove("open");ov.setAttribute("aria-hidden","true");document.body.classList.remove("locked")}
 document.getElementById("overlay").addEventListener("click",e=>{if(e.target.id==="overlay")closeSheet()});
