@@ -4,7 +4,7 @@ Static site (index.html + data/journal.json), deployed on Vercel from GitHub on 
 
 ## Field notes and editing the data
 
-Each bird can have a `log` array of field notes, `[{"date": "YYYY-MM-DD", "text": "..."}]`, shown on its card under "Field notes" (only when there is at least one). The site's "Add a field note" form saves through `api/note.js`, which commits straight to `data/journal.json` on GitHub, so **always `git pull` before editing the data** to pick up notes added from the phone. Notes asked for in chat go in the same `log` array.
+Each bird can have a `log` array of field notes, `[{"date": "YYYY-MM-DD", "text": "..."}]`, shown on its card under "Field notes" (only when there is at least one). Notes are added from chat: when the user shares an observation about a bird, append it to that bird's `log` in `data/journal.json`, keeping their wording (light cleanup only), then commit and push. Run `git pull` before editing the data, since other sessions also push to it.
 
 ## Adding a new species
 
