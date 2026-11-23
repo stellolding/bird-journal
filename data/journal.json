@@ -1,7 +1,8 @@
 {
   "birds": [
     {"id": "double-crested-cormorant", "name": "Double-crested Cormorant", "plate": 1, "firstSeen": "2026-10-29", "painting": "paintings/double-crested-cormorant.jpg",
-      "facts": ["Its feathers soak up water, so after fishing it has to stand around with its wings spread out like laundry on a line.", "\"Cormorant\" comes from the Latin for \"sea raven.\""]},
+      "facts": ["Its feathers soak up water, so after fishing it has to stand around with its wings spread out like laundry on a line.", "\"Cormorant\" comes from the Latin for \"sea raven.\""],
+      "log": [{"date": "2026-11-23", "text": "Saw a group of them flying in an organized manner above the water."}]},
     {"id": "american-coot", "name": "American Coot", "plate": 2, "firstSeen": "2026-10-29", "painting": "paintings/american-coot.jpg",
       "facts": ["It isn't a duck. Instead of webbed feet it has strange lobed toes that look like they're wearing flippers.", "Coot parents pick favorites: they feed the chicks with the brightest orange heads first."]},
     {"id": "great-blue-heron", "name": "Great Blue Heron", "plate": 3, "firstSeen": "2026-10-29", "painting": "paintings/great-blue-heron.jpg",
@@ -68,6 +69,7 @@
     {"bird": "horned-grebe", "date": "2026-11-22", "place": "Park", "note": "diving underwater, catching fish"},
     {"bird": "american-white-pelican", "date": "2026-11-22", "place": "Park"},
     {"bird": "brown-pied-billed-grebe", "date": "2026-11-22", "place": "Park"},
-    {"bird": "oak-titmouse", "date": "2026-11-22", "place": "Backyard"}
+    {"bird": "oak-titmouse", "date": "2026-11-22", "place": "Backyard"},
+    {"bird": "double-crested-cormorant", "date": "2026-11-23", "place": "Park"}
   ]
 }
