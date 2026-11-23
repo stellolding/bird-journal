@@ -32,7 +32,9 @@
     {"id": "dark-eyed-junco", "name": "Dark-eyed Junco", "plate": 15, "firstSeen": "2026-11-22", "sci": "Junco hyemalis", "painting": "paintings/dark-eyed-junco.jpg",
       "facts": ["People call it the \"snowbird\" because flocks show up at feeders just as the cold weather arrives.", "Watch for the bright white outer tail feathers it flashes every time it flies off."]},
     {"id": "horned-grebe", "name": "Horned Grebe", "plate": 16, "firstSeen": "2026-11-22", "sci": "Podiceps auritus", "painting": "paintings/horned-grebe.jpg",
-      "facts": ["Its \"horns\" are golden feather tufts it grows only for summer; in winter it's a crisp black-and-white bird.", "In stormy winter weather it sometimes lands on wet roads or parking lots, mistaking them for water, and then struggles to take off."]}
+      "facts": ["Its \"horns\" are golden feather tufts it grows only for summer; in winter it's a crisp black-and-white bird.", "In stormy winter weather it sometimes lands on wet roads or parking lots, mistaking them for water, and then struggles to take off."]},
+    {"id": "oak-titmouse", "name": "Oak Titmouse", "plate": 17, "firstSeen": "2026-11-22", "sci": "Baeolophus inornatus",
+      "facts": ["It was called the Plain Titmouse until 1996, when scientists split it from a nearly identical cousin, the Juniper Titmouse.", "Pairs mate for life, and a titmouse that doesn't find a partner its first fall gets shut out of territories until a spot opens up."]}
   ],
   "sightings": [
     {"bird": "double-crested-cormorant", "date": "2026-10-29", "place": "Park"},
@@ -62,6 +64,7 @@
     {"bird": "yellow-rumped-warbler", "date": "2026-11-22", "place": "Backyard"},
     {"bird": "horned-grebe", "date": "2026-11-22", "place": "Park", "note": "diving underwater, catching fish"},
     {"bird": "american-white-pelican", "date": "2026-11-22", "place": "Park"},
-    {"bird": "brown-pied-billed-grebe", "date": "2026-11-22", "place": "Park"}
+    {"bird": "brown-pied-billed-grebe", "date": "2026-11-22", "place": "Park"},
+    {"bird": "oak-titmouse", "date": "2026-11-22", "place": "Backyard"}
   ]
 }
