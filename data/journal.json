@@ -40,7 +40,9 @@
       "facts": ["It was called the Plain Titmouse until 1996, when scientists split it from a nearly identical cousin, the Juniper Titmouse.", "Pairs mate for life, and a titmouse that doesn't find a partner its first fall gets shut out of territories until a spot opens up."],
       "log": [{"date": "2026-11-22", "text": "They look a bit calm with their color, but for a rock star style mohawk haircut."}]},
     {"id": "mallard", "name": "Mallard", "plate": 18, "firstSeen": "2026-11-23", "sci": "Anas platyrhynchos",
-      "facts": ["Only the female makes the classic \"quack\"; males give a quieter, raspy call.", "Almost every farm and pet duck you've seen is descended from the Mallard."]}
+      "facts": ["Only the female makes the classic \"quack\"; males give a quieter, raspy call.", "Almost every farm and pet duck you've seen is descended from the Mallard."]},
+    {"id": "ring-billed-gull", "name": "Ring-billed Gull", "plate": 19, "firstSeen": "2026-11-23", "sci": "Larus delawarensis",
+      "facts": ["Plenty of these \"seagulls\" never see the ocean, spending their whole lives around lakes, rivers and parking lots.", "When a big flock settles down to rest, each gull keeps a few feet of personal space from its neighbors."]}
   ],
   "sightings": [
     {"bird": "double-crested-cormorant", "date": "2026-10-29", "place": "Park"},
@@ -74,6 +76,7 @@
     {"bird": "oak-titmouse", "date": "2026-11-22", "place": "Backyard"},
     {"bird": "double-crested-cormorant", "date": "2026-11-23", "place": "Park"},
     {"bird": "mallard", "date": "2026-11-23", "place": "Park"},
-    {"bird": "chestnut-backed-chickadee", "date": "2026-11-23", "place": "Park"}
+    {"bird": "chestnut-backed-chickadee", "date": "2026-11-23", "place": "Park"},
+    {"bird": "ring-billed-gull", "date": "2026-11-23", "place": "Park"}
   ]
 }
