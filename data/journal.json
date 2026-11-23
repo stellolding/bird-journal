@@ -73,6 +73,7 @@
     {"bird": "brown-pied-billed-grebe", "date": "2026-11-22", "place": "Park"},
     {"bird": "oak-titmouse", "date": "2026-11-22", "place": "Backyard"},
     {"bird": "double-crested-cormorant", "date": "2026-11-23", "place": "Park"},
-    {"bird": "mallard", "date": "2026-11-23", "place": "Park"}
+    {"bird": "mallard", "date": "2026-11-23", "place": "Park"},
+    {"bird": "chestnut-backed-chickadee", "date": "2026-11-23", "place": "Park"}
   ]
 }
