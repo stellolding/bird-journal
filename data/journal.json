@@ -44,7 +44,9 @@
     {"id": "ring-billed-gull", "name": "Ring-billed Gull", "plate": 19, "firstSeen": "2026-11-23", "sci": "Larus delawarensis",
       "facts": ["Plenty of these \"seagulls\" never see the ocean, spending their whole lives around lakes, rivers and parking lots.", "When a big flock settles down to rest, each gull keeps a few feet of personal space from its neighbors."]},
     {"id": "western-grebe", "name": "Western Grebe", "plate": 20, "firstSeen": "2026-11-23", "sci": "Aechmophorus occidentalis",
-      "facts": ["To court, a pair rears up and sprints side by side across the water's surface, necks curved, in a dance called \"rushing.\"", "Newly hatched chicks ride around on their parents' backs."]}
+      "facts": ["To court, a pair rears up and sprints side by side across the water's surface, necks curved, in a dance called \"rushing.\"", "Newly hatched chicks ride around on their parents' backs."]},
+    {"id": "lesser-goldfinch", "name": "Lesser Goldfinch", "plate": 21, "firstSeen": "2026-11-24", "sci": "Spinus psaltria",
+      "facts": ["Its wheezy song is full of borrowed bits from other birds; males mimic everything from scrub-jays to kestrels.", "Out west the males have green backs, but from Colorado to Texas most males have black backs."]}
   ],
   "sightings": [
     {"bird": "double-crested-cormorant", "date": "2026-10-29", "place": "Park"},
@@ -80,6 +82,7 @@
     {"bird": "mallard", "date": "2026-11-23", "place": "Park"},
     {"bird": "chestnut-backed-chickadee", "date": "2026-11-23", "place": "Park"},
     {"bird": "ring-billed-gull", "date": "2026-11-23", "place": "Park"},
-    {"bird": "western-grebe", "date": "2026-11-23", "place": "Park"}
+    {"bird": "western-grebe", "date": "2026-11-23", "place": "Park"},
+    {"bird": "lesser-goldfinch", "date": "2026-11-24", "place": "Backyard", "note": "at the feeder"}
   ]
 }
