@@ -8,7 +8,8 @@
     {"id": "great-blue-heron", "name": "Great Blue Heron", "plate": 3, "firstSeen": "2026-10-29", "painting": "paintings/great-blue-heron.jpg",
       "facts": ["It swallows fish whole, sometimes ones so big it chokes on them.", "It stands about 4 feet tall but weighs only about as much as a bag of flour."]},
     {"id": "american-white-pelican", "name": "American White Pelican", "plate": 4, "firstSeen": "2026-11-03", "painting": "paintings/american-white-pelican.jpg",
-      "facts": ["Every spring it grows a strange horn on top of its bill, which simply falls off once the eggs are laid.", "Its wings stretch about 9 feet, roughly the length of a pool table."]},
+      "facts": ["Every spring it grows a strange horn on top of its bill, which simply falls off once the eggs are laid.", "Its wings stretch about 9 feet, roughly the length of a pool table."],
+      "log": [{"date": "2026-11-30", "text": "Pelicans can fly, and they have really big wings. Saw a flock of them flying and fishing together when they found a school of fish."}]},
     {"id": "western-bluebird", "name": "Western Bluebird", "plate": 5, "firstSeen": "2026-11-09", "painting": "paintings/western-bluebird.jpg",
       "facts": ["It isn't really blue. There's no blue pigment in its feathers, just tiny structures that scatter light like the sky.", "In winter it gorges on mistletoe berries, then plants new mistletoe by pooping out the seeds on branches."]},
     {"id": "annas-hummingbird", "name": "Anna's Hummingbird", "plate": 6, "firstSeen": "2026-11-13", "painting": "paintings/annas-hummingbird.jpg",
@@ -86,6 +87,8 @@
     {"bird": "lesser-goldfinch", "date": "2026-11-24", "place": "Backyard", "note": "at the feeder"},
     {"bird": "american-coot", "date": "2026-11-30", "place": "Park"},
     {"bird": "western-grebe", "date": "2026-11-30", "place": "Park"},
-    {"bird": "yellow-rumped-warbler", "date": "2026-11-30", "place": "Backyard"}
+    {"bird": "yellow-rumped-warbler", "date": "2026-11-30", "place": "Backyard"},
+    {"bird": "american-white-pelican", "date": "2026-11-30", "place": "Park"},
+    {"bird": "brown-pied-billed-grebe", "date": "2026-11-30", "place": "Park"}
   ]
 }
