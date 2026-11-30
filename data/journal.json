@@ -39,13 +39,13 @@
     {"id": "oak-titmouse", "name": "Oak Titmouse", "plate": 17, "firstSeen": "2026-11-22", "sci": "Baeolophus inornatus", "painting": "paintings/oak-titmouse.jpg",
       "facts": ["It was called the Plain Titmouse until 1996, when scientists split it from a nearly identical cousin, the Juniper Titmouse.", "Pairs mate for life, and a titmouse that doesn't find a partner its first fall gets shut out of territories until a spot opens up."],
       "log": [{"date": "2026-11-22", "text": "They look a bit calm with their color, but for a rock star style mohawk haircut."}]},
-    {"id": "mallard", "name": "Mallard", "plate": 18, "firstSeen": "2026-11-23", "sci": "Anas platyrhynchos",
+    {"id": "mallard", "name": "Mallard", "plate": 18, "firstSeen": "2026-11-23", "sci": "Anas platyrhynchos", "painting": "paintings/mallard.jpg",
       "facts": ["Only the female makes the classic \"quack\"; males give a quieter, raspy call.", "Almost every farm and pet duck you've seen is descended from the Mallard."]},
-    {"id": "ring-billed-gull", "name": "Ring-billed Gull", "plate": 19, "firstSeen": "2026-11-23", "sci": "Larus delawarensis",
+    {"id": "ring-billed-gull", "name": "Ring-billed Gull", "plate": 19, "firstSeen": "2026-11-23", "sci": "Larus delawarensis", "painting": "paintings/ring-billed-gull.jpg",
       "facts": ["Plenty of these \"seagulls\" never see the ocean, spending their whole lives around lakes, rivers and parking lots.", "When a big flock settles down to rest, each gull keeps a few feet of personal space from its neighbors."]},
-    {"id": "western-grebe", "name": "Western Grebe", "plate": 20, "firstSeen": "2026-11-23", "sci": "Aechmophorus occidentalis",
+    {"id": "western-grebe", "name": "Western Grebe", "plate": 20, "firstSeen": "2026-11-23", "sci": "Aechmophorus occidentalis", "painting": "paintings/western-grebe.jpg",
       "facts": ["To court, a pair rears up and sprints side by side across the water's surface, necks curved, in a dance called \"rushing.\"", "Newly hatched chicks ride around on their parents' backs."]},
-    {"id": "lesser-goldfinch", "name": "Lesser Goldfinch", "plate": 21, "firstSeen": "2026-11-24", "sci": "Spinus psaltria",
+    {"id": "lesser-goldfinch", "name": "Lesser Goldfinch", "plate": 21, "firstSeen": "2026-11-24", "sci": "Spinus psaltria", "painting": "paintings/lesser-goldfinch.jpg",
       "facts": ["Its wheezy song is full of borrowed bits from other birds; males mimic everything from scrub-jays to kestrels.", "Out west the males have green backs, but from Colorado to Texas most males have black backs."]}
   ],
   "sightings": [
