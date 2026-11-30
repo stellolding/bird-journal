@@ -47,7 +47,9 @@
     {"id": "western-grebe", "name": "Western Grebe", "plate": 20, "firstSeen": "2026-11-23", "sci": "Aechmophorus occidentalis", "painting": "paintings/western-grebe.jpg",
       "facts": ["To court, a pair rears up and sprints side by side across the water's surface, necks curved, in a dance called \"rushing.\"", "Newly hatched chicks ride around on their parents' backs."]},
     {"id": "lesser-goldfinch", "name": "Lesser Goldfinch", "plate": 21, "firstSeen": "2026-11-24", "sci": "Spinus psaltria", "painting": "paintings/lesser-goldfinch.jpg",
-      "facts": ["Its wheezy song is full of borrowed bits from other birds; males mimic everything from scrub-jays to kestrels.", "Out west the males have green backs, but from Colorado to Texas most males have black backs."]}
+      "facts": ["Its wheezy song is full of borrowed bits from other birds; males mimic everything from scrub-jays to kestrels.", "Out west the males have green backs, but from Colorado to Texas most males have black backs."]},
+    {"id": "snowy-egret", "name": "Snowy Egret", "plate": 22, "firstSeen": "2026-11-30", "sci": "Egretta thula",
+      "facts": ["Look for its \"golden slippers\": bright yellow feet at the end of black legs.", "In 1886 its wispy breeding plumes, used on fancy hats, were worth twice their weight in gold."]}
   ],
   "sightings": [
     {"bird": "double-crested-cormorant", "date": "2026-10-29", "place": "Park"},
@@ -90,6 +92,7 @@
     {"bird": "yellow-rumped-warbler", "date": "2026-11-30", "place": "Backyard"},
     {"bird": "american-white-pelican", "date": "2026-11-30", "place": "Park"},
     {"bird": "brown-pied-billed-grebe", "date": "2026-11-30", "place": "Park"},
-    {"bird": "dark-eyed-junco", "date": "2026-11-30", "place": "Park"}
+    {"bird": "dark-eyed-junco", "date": "2026-11-30", "place": "Park"},
+    {"bird": "snowy-egret", "date": "2026-11-30", "place": "Park"}
   ]
 }
