@@ -83,6 +83,9 @@
     {"bird": "chestnut-backed-chickadee", "date": "2026-11-23", "place": "Park"},
     {"bird": "ring-billed-gull", "date": "2026-11-23", "place": "Park"},
     {"bird": "western-grebe", "date": "2026-11-23", "place": "Park"},
-    {"bird": "lesser-goldfinch", "date": "2026-11-24", "place": "Backyard", "note": "at the feeder"}
+    {"bird": "lesser-goldfinch", "date": "2026-11-24", "place": "Backyard", "note": "at the feeder"},
+    {"bird": "american-coot", "date": "2026-11-30", "place": "Park"},
+    {"bird": "western-grebe", "date": "2026-11-30", "place": "Park"},
+    {"bird": "yellow-rumped-warbler", "date": "2026-11-30", "place": "Backyard"}
   ]
 }
