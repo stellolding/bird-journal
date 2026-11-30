@@ -89,6 +89,7 @@
     {"bird": "western-grebe", "date": "2026-11-30", "place": "Park"},
     {"bird": "yellow-rumped-warbler", "date": "2026-11-30", "place": "Backyard"},
     {"bird": "american-white-pelican", "date": "2026-11-30", "place": "Park"},
-    {"bird": "brown-pied-billed-grebe", "date": "2026-11-30", "place": "Park"}
+    {"bird": "brown-pied-billed-grebe", "date": "2026-11-30", "place": "Park"},
+    {"bird": "dark-eyed-junco", "date": "2026-11-30", "place": "Park"}
   ]
 }
