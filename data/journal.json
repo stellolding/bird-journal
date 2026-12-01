@@ -34,7 +34,8 @@
       "facts": ["Its nest is up to half fur, and it tucks a little fur blanket over the eggs whenever it leaves.", "Along the central California coast its sides are grey instead of chestnut, so look for the rusty patch on its back."],
       "log": [{"date": "2026-11-22", "text": "Not afraid of people. All the other birds in the backyard fly away when I walk up to the feeder, except the chickadees."}]},
     {"id": "dark-eyed-junco", "name": "Dark-eyed Junco", "plate": 15, "firstSeen": "2026-11-22", "sci": "Junco hyemalis", "painting": "paintings/dark-eyed-junco.jpg",
-      "facts": ["People call it the \"snowbird\" because flocks show up at feeders just as the cold weather arrives.", "Watch for the bright white outer tail feathers it flashes every time it flies off."]},
+      "facts": ["People call it the \"snowbird\" because flocks show up at feeders just as the cold weather arrives.", "Watch for the bright white outer tail feathers it flashes every time it flies off."],
+      "log": [{"date": "2026-12-01", "text": "These are ground-foraging birds. Today I saw quite a few of them on the ground at the park, not usually in the trees. The chickadee looks a little similar, but has white stripes on its head and wings, and is usually flying around in the trees."}]},
     {"id": "horned-grebe", "name": "Horned Grebe", "plate": 16, "firstSeen": "2026-11-22", "sci": "Podiceps auritus", "painting": "paintings/horned-grebe.jpg",
       "facts": ["Its \"horns\" are golden feather tufts it grows only for summer; in winter it's a crisp black-and-white bird.", "In stormy winter weather it sometimes lands on wet roads or parking lots, mistaking them for water, and then struggles to take off."],
       "log": [{"date": "2026-11-22", "text": "They are some crazy divers and swimmers underwater. I got to see them in action through the clear lake water. It's wild."}]},
@@ -97,6 +98,7 @@
     {"bird": "brown-pied-billed-grebe", "date": "2026-11-30", "place": "Park"},
     {"bird": "dark-eyed-junco", "date": "2026-11-30", "place": "Park"},
     {"bird": "snowy-egret", "date": "2026-11-30", "place": "Park"},
-    {"bird": "black-phoebe", "date": "2026-12-01", "place": "Park"}
+    {"bird": "black-phoebe", "date": "2026-12-01", "place": "Park"},
+    {"bird": "dark-eyed-junco", "date": "2026-12-01", "place": "Park", "note": "quite a few, foraging on the ground"}
   ]
 }
