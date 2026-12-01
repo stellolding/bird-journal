@@ -50,7 +50,9 @@
     {"id": "lesser-goldfinch", "name": "Lesser Goldfinch", "plate": 21, "firstSeen": "2026-11-24", "sci": "Spinus psaltria", "painting": "paintings/lesser-goldfinch.jpg",
       "facts": ["Its wheezy song is full of borrowed bits from other birds; males mimic everything from scrub-jays to kestrels.", "Out west the males have green backs, but from Colorado to Texas most males have black backs."]},
     {"id": "snowy-egret", "name": "Snowy Egret", "plate": 22, "firstSeen": "2026-11-30", "sci": "Egretta thula",
-      "facts": ["Look for its \"golden slippers\": bright yellow feet at the end of black legs.", "In 1886 its wispy breeding plumes, used on fancy hats, were worth twice their weight in gold."]}
+      "facts": ["Look for its \"golden slippers\": bright yellow feet at the end of black legs.", "In 1886 its wispy breeding plumes, used on fancy hats, were worth twice their weight in gold."]},
+    {"id": "black-phoebe", "name": "Black Phoebe", "plate": 23, "firstSeen": "2026-12-01", "sci": "Sayornis nigricans",
+      "facts": ["It pumps its tail down and up while perched, and pumps it about three times faster when it hears a hawk nearby.", "Its nest is a cup of mud stuck under bridges and eaves, so you'll almost never find one far from water."]}
   ],
   "sightings": [
     {"bird": "double-crested-cormorant", "date": "2026-10-29", "place": "Park"},
@@ -94,6 +96,7 @@
     {"bird": "american-white-pelican", "date": "2026-11-30", "place": "Park"},
     {"bird": "brown-pied-billed-grebe", "date": "2026-11-30", "place": "Park"},
     {"bird": "dark-eyed-junco", "date": "2026-11-30", "place": "Park"},
-    {"bird": "snowy-egret", "date": "2026-11-30", "place": "Park"}
+    {"bird": "snowy-egret", "date": "2026-11-30", "place": "Park"},
+    {"bird": "black-phoebe", "date": "2026-12-01", "place": "Park"}
   ]
 }
