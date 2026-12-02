@@ -32,7 +32,8 @@
       "facts": ["Eastern House Finches all descend from caged \"Hollywood Finches\" that New York pet dealers set loose in 1940 to dodge the law.", "A male's red comes from pigments in what he eats, so the reddest males are the best-fed ones."]},
     {"id": "chestnut-backed-chickadee", "name": "Chestnut-backed Chickadee", "plate": 14, "firstSeen": "2026-11-21", "sci": "Poecile rufescens", "painting": "paintings/chestnut-backed-chickadee.jpg",
       "facts": ["Its nest is up to half fur, and it tucks a little fur blanket over the eggs whenever it leaves.", "Along the central California coast its sides are grey instead of chestnut, so look for the rusty patch on its back."],
-      "log": [{"date": "2026-11-22", "text": "Not afraid of people. All the other birds in the backyard fly away when I walk up to the feeder, except the chickadees."}]},
+      "log": [{"date": "2026-11-22", "text": "Not afraid of people. All the other birds in the backyard fly away when I walk up to the feeder, except the chickadees."},
+        {"date": "2026-12-01", "text": "They like to be among the trees, flying around, not just around the bird feeder haha."}]},
     {"id": "dark-eyed-junco", "name": "Dark-eyed Junco", "plate": 15, "firstSeen": "2026-11-22", "sci": "Junco hyemalis", "painting": "paintings/dark-eyed-junco.jpg",
       "facts": ["People call it the \"snowbird\" because flocks show up at feeders just as the cold weather arrives.", "Watch for the bright white outer tail feathers it flashes every time it flies off."],
       "log": [{"date": "2026-12-01", "text": "These are ground-foraging birds. Today I saw quite a few of them on the ground at the park, not usually in the trees. The chickadee looks a little similar, but has white stripes on its head and wings, and is usually flying around in the trees."}]},
@@ -99,6 +100,7 @@
     {"bird": "dark-eyed-junco", "date": "2026-11-30", "place": "Park"},
     {"bird": "snowy-egret", "date": "2026-11-30", "place": "Park"},
     {"bird": "black-phoebe", "date": "2026-12-01", "place": "Park"},
-    {"bird": "dark-eyed-junco", "date": "2026-12-01", "place": "Park", "note": "quite a few, foraging on the ground"}
+    {"bird": "dark-eyed-junco", "date": "2026-12-01", "place": "Park", "note": "quite a few, foraging on the ground"},
+    {"bird": "chestnut-backed-chickadee", "date": "2026-12-01", "place": "Park"}
   ]
 }
