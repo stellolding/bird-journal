@@ -57,7 +57,10 @@
       "facts": ["It pumps its tail down and up while perched, and pumps it about three times faster when it hears a hawk nearby.", "Its nest is a cup of mud stuck under bridges and eaves, so you'll almost never find one far from water."]},
     {"id": "california-scrub-jay", "name": "California Scrub-Jay", "plate": 24, "firstSeen": "2026-12-03", "sci": "Aphelocoma californica",
       "facts": ["California's Indigenous peoples called it the \"gardener bird\" because it buries hundreds of acorns and remembers where.", "When a jay finds a dead jay, it screeches to call others over, and they gather for a noisy \"funeral\" that can last half an hour."],
-      "log": [{"date": "2026-12-03", "text": "It was going through the leaves, using its beak to dig through them and looking for things on the ground."}]}
+      "log": [{"date": "2026-12-03", "text": "It was going through the leaves, using its beak to dig through them and looking for things on the ground."}]},
+    {"id": "california-towhee", "name": "California Towhee", "plate": 25, "firstSeen": "2026-12-03", "sci": "Melozone crissalis",
+      "facts": ["It picks fights with its own reflection, knocking at windows and car mirrors over and over.", "Pairs stay together all year, and when they meet up again they greet each other with a squealing duet."],
+      "log": [{"date": "2026-12-03", "text": "It's on the ground near the bird feeder, looking for things. Mostly brown, without many distinctive markings, but bigger, close to the scrub jay's size."}]}
   ],
   "sightings": [
     {"bird": "double-crested-cormorant", "date": "2026-10-29", "place": "Park"},
@@ -109,6 +112,7 @@
     {"bird": "house-finch", "date": "2026-12-03", "place": "Backyard", "note": "at the feeder"},
     {"bird": "oak-titmouse", "date": "2026-12-03", "place": "Backyard", "note": "at the feeder"},
     {"bird": "annas-hummingbird", "date": "2026-12-03", "place": "Backyard"},
-    {"bird": "california-scrub-jay", "date": "2026-12-03", "place": "Backyard"}
+    {"bird": "california-scrub-jay", "date": "2026-12-03", "place": "Backyard"},
+    {"bird": "california-towhee", "date": "2026-12-03", "place": "Backyard", "note": "on the ground under the feeder"}
   ]
 }
