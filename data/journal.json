@@ -60,7 +60,10 @@
       "log": [{"date": "2026-12-03", "text": "It was going through the leaves, using its beak to dig through them and looking for things on the ground."}]},
     {"id": "california-towhee", "name": "California Towhee", "plate": 25, "firstSeen": "2026-12-03", "sci": "Melozone crissalis",
       "facts": ["It picks fights with its own reflection, knocking at windows and car mirrors over and over.", "Pairs stay together all year, and when they meet up again they greet each other with a squealing duet."],
-      "log": [{"date": "2026-12-03", "text": "It's on the ground near the bird feeder, looking for things. Mostly brown, without many distinctive markings, but bigger, close to the scrub jay's size."}]}
+      "log": [{"date": "2026-12-03", "text": "It's on the ground near the bird feeder, looking for things. Mostly brown, without many distinctive markings, but bigger, close to the scrub jay's size."}]},
+    {"id": "white-crowned-sparrow", "name": "White-crowned Sparrow", "plate": 26, "firstSeen": "2026-12-03", "sci": "Zonotrichia leucophrys",
+      "facts": ["Its songs come in local \"dialects\": young males learn the version sung where they grew up and keep it for life.", "One banded White-crowned Sparrow was tracked flying 300 miles in a single night."],
+      "log": [{"date": "2026-12-03", "text": "Feeding on the ground near the bird feeder. I think the one I saw was immature: its head looked more brown instead of the distinct black-and-white stripes."}]}
   ],
   "sightings": [
     {"bird": "double-crested-cormorant", "date": "2026-10-29", "place": "Park"},
@@ -113,6 +116,7 @@
     {"bird": "oak-titmouse", "date": "2026-12-03", "place": "Backyard", "note": "at the feeder"},
     {"bird": "annas-hummingbird", "date": "2026-12-03", "place": "Backyard"},
     {"bird": "california-scrub-jay", "date": "2026-12-03", "place": "Backyard"},
-    {"bird": "california-towhee", "date": "2026-12-03", "place": "Backyard", "note": "on the ground under the feeder"}
+    {"bird": "california-towhee", "date": "2026-12-03", "place": "Backyard", "note": "on the ground under the feeder"},
+    {"bird": "white-crowned-sparrow", "date": "2026-12-03", "place": "Backyard", "note": "on the ground under the feeder"}
   ]
 }
