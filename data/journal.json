@@ -101,6 +101,10 @@
     {"bird": "snowy-egret", "date": "2026-11-30", "place": "Park"},
     {"bird": "black-phoebe", "date": "2026-12-01", "place": "Park"},
     {"bird": "dark-eyed-junco", "date": "2026-12-01", "place": "Park", "note": "quite a few, foraging on the ground"},
-    {"bird": "chestnut-backed-chickadee", "date": "2026-12-01", "place": "Park"}
+    {"bird": "chestnut-backed-chickadee", "date": "2026-12-01", "place": "Park"},
+    {"bird": "chestnut-backed-chickadee", "date": "2026-12-03", "place": "Backyard", "note": "at the feeder"},
+    {"bird": "house-finch", "date": "2026-12-03", "place": "Backyard", "note": "at the feeder"},
+    {"bird": "oak-titmouse", "date": "2026-12-03", "place": "Backyard", "note": "at the feeder"},
+    {"bird": "annas-hummingbird", "date": "2026-12-03", "place": "Backyard"}
   ]
 }
