@@ -23,7 +23,8 @@
     {"id": "song-sparrow", "name": "Song Sparrow", "plate": 9, "firstSeen": "2026-11-16", "sci": "Melospiza melodia", "painting": "paintings/song-sparrow.jpg",
       "facts": ["Its scientific name, Melospiza melodia, roughly means \"song finch, melody,\" so its name sings twice.", "It pumps its tail up and down as it flies, like it's working a little hand pump."]},
     {"id": "says-phoebe", "name": "Say's Phoebe", "plate": 10, "firstSeen": "2026-11-16", "sci": "Sayornis saya", "painting": "paintings/says-phoebe.jpg",
-      "facts": ["It's named after Thomas Say, a pioneering American insect expert, which fits a bird that spends its day catching insects.", "It almost never stops bobbing its tail while perched."]},
+      "facts": ["It's named after Thomas Say, a pioneering American insect expert, which fits a bird that spends its day catching insects.", "It almost never stops bobbing its tail while perched."],
+      "log": [{"date": "2026-12-06", "text": "Standing on top of a dried wild fennel, scanning the ground, probably waiting to pounce on insects. They sit there quite upright and still, scanning the ground."}]},
     {"id": "bushtit", "name": "Bushtit", "plate": 11, "firstSeen": "2026-11-16", "sci": "Psaltriparus minimus", "painting": "paintings/bushtit.jpg",
       "facts": ["It weighs about as much as a nickel.", "You can tell males from females by their eyes: females have pale yellow eyes, males have dark ones."]},
     {"id": "turkey-vulture", "name": "Turkey Vulture", "plate": 12, "firstSeen": "2026-11-20", "sci": "Cathartes aura", "painting": "paintings/turkey-vulture.jpg",
@@ -117,6 +118,7 @@
     {"bird": "annas-hummingbird", "date": "2026-12-03", "place": "Backyard"},
     {"bird": "california-scrub-jay", "date": "2026-12-03", "place": "Backyard"},
     {"bird": "california-towhee", "date": "2026-12-03", "place": "Backyard", "note": "on the ground under the feeder"},
-    {"bird": "white-crowned-sparrow", "date": "2026-12-03", "place": "Backyard", "note": "on the ground under the feeder"}
+    {"bird": "white-crowned-sparrow", "date": "2026-12-03", "place": "Backyard", "note": "on the ground under the feeder"},
+    {"bird": "says-phoebe", "date": "2026-12-06", "place": "Dog Park"}
   ]
 }
