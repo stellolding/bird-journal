@@ -119,6 +119,9 @@
     {"bird": "california-scrub-jay", "date": "2026-12-03", "place": "Backyard"},
     {"bird": "california-towhee", "date": "2026-12-03", "place": "Backyard", "note": "on the ground under the feeder"},
     {"bird": "white-crowned-sparrow", "date": "2026-12-03", "place": "Backyard", "note": "on the ground under the feeder"},
-    {"bird": "says-phoebe", "date": "2026-12-06", "place": "Dog Park"}
+    {"bird": "says-phoebe", "date": "2026-12-06", "place": "Dog Park"},
+    {"bird": "chestnut-backed-chickadee", "date": "2026-12-19", "place": "Backyard"},
+    {"bird": "white-crowned-sparrow", "date": "2026-12-19", "place": "Park"},
+    {"bird": "dark-eyed-junco", "date": "2026-12-19", "place": "Park"}
   ]
 }
